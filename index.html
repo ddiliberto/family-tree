@@ -203,7 +203,7 @@
 <!--FLOW:START-->
     <div class="flow-intro">
       <div>
-        <p>One card per person: you at the top, each older generation below. Click a card for the story, images and every record link. Drag to move; scroll to pan; pinch or hold Ctrl (⌘ on a Mac) and scroll to zoom.</p>
+        <p>One card per person: the oldest generation at the top, you at the bottom. Click a card for the story, images and every record link. Drag to move; scroll to pan; pinch or hold Ctrl (⌘ on a Mac) and scroll to zoom.</p>
         <div class="flow-legend">
           <span><span class="chip c-proven">Proven</span> a record states the link</span>
           <span><span class="chip c-likely">Likely</span> records fit, nothing states it</span>
@@ -1448,7 +1448,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   const rowH = [], rowTop = [];
   for (let l = 0; l <= maxL; l++) rowH[l] = Math.max(0, ...all.filter(g => g.level === l).map(g => g.h));
   let yy = 70;
-  for (let l = 0; l <= maxL; l++) { rowTop[l] = yy; yy += rowH[l] + RGAP; } // you at the top, ancestors below
+  for (let l = maxL; l >= 0; l--) { rowTop[l] = yy; yy += rowH[l] + RGAP; } // oldest at the top, you at the bottom
   const stageH = yy - RGAP + 90;
   Object.values(groups).forEach(g => { g.y = rowTop[g.level]; });
 
@@ -1518,22 +1518,22 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
     svg.id = 'flowSvg'; svg.setAttribute('width', stageW); svg.setAttribute('height', stageH);
     const path = (d, cls) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); if (cls) p.setAttribute('class', cls); svg.appendChild(p); };
     Object.keys(groups).forEach(id => {
-      const p = P[id], c = cards[id], cx = c.x + CW / 2, lv = level[id], busY = rowTop[lv] + rowH[lv] + RGAP / 2, cb = c.y + CH;
+      const p = P[id], c = cards[id], cx = c.x + CW / 2, busY = rowTop[level[id]] - RGAP / 2;
       const f = has(p.f) ? cards[p.f] : null, m = has(p.m) ? cards[p.m] : null;
       if (f && m) {
         const y = f.y + CH / 2, mx = (f.x + CW + m.x) / 2;
         path(`M${f.x + CW},${y}H${m.x}`, 'couple');
         const ci = document.createElementNS(NS, 'circle'); ci.setAttribute('cx', mx); ci.setAttribute('cy', y); ci.setAttribute('r', 4.5); svg.appendChild(ci);
-        path(`M${mx},${y}V${busY}H${cx}V${cb}`);
+        path(`M${mx},${y}V${busY}H${cx}V${c.y}`);
       } else if (f || m) {
         const q = f || m, qg = groups[p.f && has(p.f) ? p.f : p.m], qx = q.x + CW / 2;
-        path(`M${qx},${q.y}V${busY}H${cx}V${cb}`);
+        path(`M${qx},${qg.y + qg.h}V${busY}H${cx}V${c.y}`);
       }
     });
     extra.forEach(g => {
       const pc = cards[g.parent], pg = Object.values(groups).find(o => o.sibs.includes(g.parent));
-      const sx = pc.x + pc.w / 2, busY = rowTop[g.level] + rowH[g.level] + RGAP / 2 + 14;
-      path(`M${sx},${pc.y}V${pg.y}V${busY}H${g.x + g.w / 2}V${g.y + g.h}`, 'cousin');
+      const sx = pc.x + pc.w / 2, busY = rowTop[g.level] - RGAP / 2 - 14;
+      path(`M${sx},${pc.y + pc.h}V${pg.y + pg.h}V${busY}H${g.x + g.w / 2}V${g.y}`, 'cousin');
     });
     stage.appendChild(svg);
     // cards
@@ -1600,7 +1600,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   function startView() {
     const c = cards[ROOT], vw = shell.clientWidth, vh = shell.clientHeight;
     S.k = vw < 700 ? 0.5 : 0.72;
-    S.x = vw / 2 - (c.x + CW / 2) * S.k; S.y = 40 - (c.y - LBL) * S.k; apply();
+    S.x = vw / 2 - (c.x + CW / 2) * S.k; S.y = vh - 70 - (c.y + CH) * S.k; apply();
   }
 
   /* ── drawer ── */
