@@ -155,7 +155,105 @@
   .fdrawer .dfam button:hover{border-color:var(--rust)}
   .fdrawer .dfam span.k{font-size:11px; color:var(--soft); width:100%; margin-top:4px}
   .fdrawer .dliving{font-size:12px; background:#f2f4f7; border:1px solid #d6dae0; border-radius:8px; padding:6px 9px; color:var(--slate); margin-top:8px}
-  @media (max-width:640px){ .flow-shell{height:72vh} .fhint{display:none} .ftools input{width:150px} }
+  body{overflow-x:clip}
+  /* view toggle */
+  .vtoggle{display:inline-flex; background:#efe7da; border:1px solid var(--line); border-radius:99px; padding:3px; gap:2px}
+  .vtoggle button, .seg button{appearance:none; border:0; background:none; font:inherit; font-size:13.5px; padding:7px 16px; border-radius:99px; cursor:pointer; color:var(--soft)}
+  .vtoggle button[aria-pressed="true"], .seg button[aria-pressed="true"]{background:var(--card); color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(35,31,26,.14)}
+  .flow-shell[hidden], .tlview[hidden]{display:none}
+  /* drawer actions */
+  .fdrawer .dacts{display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 6px}
+  .fdrawer .dact{appearance:none; font:inherit; font-size:13px; border:1px solid var(--rust); color:var(--rust); background:#fbf3ee; border-radius:99px; padding:6px 12px; cursor:pointer}
+  .fdrawer .dact:hover{background:var(--rust); color:#fff}
+  .fdrawer.fixed{position:fixed; z-index:60; top:0; bottom:0; overscroll-behavior:contain}
+  /* timeline */
+  .tlview{padding:4px 0 10px}
+  .tl-controls{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .seg{display:inline-flex; background:#efe7da; border:1px solid var(--line); border-radius:99px; padding:3px; gap:2px}
+  .seg button{padding:5px 12px; font-size:13px}
+  .tl-sides{display:flex; gap:6px; flex-wrap:wrap}
+  .tl-side{appearance:none; font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fbf7f0; border-radius:99px; padding:5px 11px; cursor:pointer; color:var(--ink); white-space:nowrap; display:inline-flex; align-items:center; gap:6px}
+  .tl-side i{width:9px; height:9px; border-radius:50%; background:var(--c)}
+  .tl-side[aria-pressed="true"]{border-color:var(--ink); background:var(--ink); color:#fff}
+  .tl-world{font-size:13px; color:var(--soft); display:inline-flex; gap:6px; align-items:center; cursor:pointer}
+  .tl-q{font:inherit; font-size:13.5px; padding:7px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; flex:0 1 200px; min-width:0; margin-left:auto}
+  .tl-count{font-size:12.5px; color:var(--soft); margin:12px 2px 4px}
+  ol.tl-list{list-style:none; margin:0; padding:0 0 20px; position:relative}
+  ol.tl-list::before{content:""; position:absolute; left:93px; top:8px; bottom:0; width:2px; background:#e3d8c6}
+  .tl-dec{position:relative; padding:22px 0 8px 76px}
+  .tl-dec span{position:relative; z-index:1; font-family:Georgia,serif; font-size:20px; font-weight:600; color:var(--ink); background:var(--paper); padding:2px 8px 2px 0}
+  .tl-ev{display:grid; grid-template-columns:76px 30px 1fr; align-items:start; margin:0 0 8px; border-radius:10px}
+  .tl-when{text-align:right; padding:9px 0 0; line-height:1.15}
+  .tl-when b{display:block; font-size:15px; font-variant-numeric:tabular-nums}
+  .tl-when span{font-size:11.5px; color:var(--soft)}
+  .tl-mark{position:relative; height:100%}
+  .tl-mark::after{content:""; position:absolute; left:10px; top:13px; width:12px; height:12px; border-radius:50%; background:var(--side,#a5927a); border:2px solid var(--paper); box-shadow:0 0 0 1px var(--side,#a5927a)}
+  .k-died .tl-mark::after{background:var(--paper)}
+  .k-hist .tl-mark::after{width:8px; height:8px; left:12px; top:15px; background:#bdb3a4; box-shadow:none; border-radius:2px; transform:rotate(45deg)}
+  .tl-what{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--side,var(--line)); border-radius:10px; padding:8px 12px 9px; min-width:0}
+  .k-hist .tl-what{background:transparent; border:1px dashed #d4c9b6; border-left-width:1px; color:var(--soft)}
+  .tl-kind{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--side,var(--soft)); font-weight:600; margin-bottom:2px}
+  .k-hist .tl-kind{color:#9d927f}
+  .tl-text{font-size:14px; line-height:1.45; overflow-wrap:anywhere}
+  .tl-text a, .tl-meta a{color:var(--rust)}
+  .tl-p{appearance:none; border:0; background:none; padding:0; font:inherit; font-weight:600; color:var(--ink); cursor:pointer; text-decoration:underline; text-decoration-color:#cbbda6; text-underline-offset:3px; text-align:left}
+  .tl-p:hover{color:var(--rust); text-decoration-color:var(--rust)}
+  .tl-age{color:var(--soft); font-size:13px}
+  .tl-meta{font-size:12px; color:var(--soft); margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 10px}
+  .tl-meta .tl-p{font-weight:500; font-size:12.5px}
+  .tl-src{width:100%}
+  .tl-ev.sel .tl-what{box-shadow:0 0 0 2px var(--side,var(--rust))}
+  .tl-ev.flash .tl-what{animation:tlflash 1.6s ease}
+  @keyframes tlflash{0%,40%{background:#fbe9c9}100%{background:var(--card)}}
+  .tl-empty{padding:20px; color:var(--soft)}
+  .fold3{cursor:pointer}
+  @media (max-width:640px){
+    /* page */
+    header{padding:20px 16px 16px}
+    .meter{gap:8px}
+    .meter .bar{width:120px}
+    .fold3{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+    .fold3.more{display:block}
+    nav .wrap{padding:0 4px; scrollbar-width:none}
+    nav .wrap::-webkit-scrollbar{display:none}
+    button.tab{padding:13px 10px 11px; font-size:13.5px}
+    section.panel{padding:18px 14px 48px}
+    .slots{grid-template-columns:1fr}
+    img, video, iframe{max-width:100%}
+    table.stack thead{display:none}
+    table.stack, table.stack tbody, table.stack tr, table.stack td{display:block; width:100%}
+    table.stack{background:transparent}
+    table.stack tr{background:var(--card); border:1px solid var(--line); border-radius:10px; margin:0 0 10px; padding:4px 0}
+    table.stack td{border:0; padding:5px 12px}
+    table.stack td[data-label]::before{content:attr(data-label); display:block; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); font-weight:600; margin-bottom:1px}
+    /* tree */
+    .flow-intro{align-items:center}
+    .flow-shell{height:70vh; height:70svh; min-height:420px}
+    .fhint{display:none}
+    .ftools{right:12px}
+    .ftools button{padding:9px 12px; font-size:14px}
+    .ftools input{font-size:16px; flex:1 1 140px; width:auto; min-width:0}
+    /* drawer becomes a bottom sheet */
+    .fdrawer, .fdrawer.fixed{top:auto; left:0; right:0; bottom:0; width:auto; height:72%; border-left:0; border-top:1px solid var(--line); border-radius:16px 16px 0 0; box-shadow:0 -10px 30px rgba(35,31,26,.18); transform:translateY(105%); padding:22px 16px 34px; overscroll-behavior:contain}
+    .fdrawer.fixed{height:78vh; height:78svh}
+    .fdrawer.open{transform:none}
+    .fdrawer::before{content:""; position:absolute; top:8px; left:50%; width:40px; height:4px; margin-left:-20px; border-radius:4px; background:#d6ccbb}
+    .fdrawer .x{width:36px; height:36px}
+    .fdrawer .dfam button{padding:7px 12px; font-size:13.5px}
+    /* timeline */
+    .tl-controls{padding:10px; gap:8px}
+    .tl-sides{flex-wrap:nowrap; overflow-x:auto; width:100%; padding-bottom:2px; scrollbar-width:none}
+    .tl-sides::-webkit-scrollbar{display:none}
+    .tl-q{flex:1 1 100%; margin-left:0; font-size:16px}
+    ol.tl-list::before{left:62px}
+    .tl-dec{padding-left:50px}
+    .tl-ev{grid-template-columns:50px 22px 1fr}
+    .tl-when b{font-size:13.5px}
+    .tl-mark::after{left:5px}
+    .k-hist .tl-mark::after{left:7px}
+    .tl-what{padding:8px 10px}
+    .tl-text{font-size:14px}
+  }
   .lbox{position:fixed; inset:0; z-index:1000; background:rgba(20,17,14,.92); display:none}
   .lbox.open{display:block}
   html.lbon{overflow:hidden}
@@ -218,9 +316,10 @@
 
 <!--FLOW:START-->
     <div class="flow-intro">
+      <div class="vtoggle" role="group" aria-label="View"><button data-v="tree" aria-pressed="true">Tree</button><button data-v="timeline" aria-pressed="false">Timeline</button></div>
       <details class="fold">
         <summary>How to read this tree</summary>
-        <p>One card per person: the oldest generation at the top, you at the bottom. Click a card to fly to it, open its story, images and record links, and light up its line down to you. Drag to move; scroll to pan; pinch, double-click, or hold Ctrl (⌘ on a Mac) and scroll to zoom.</p>
+        <p>One card per person: the oldest generation at the top, you at the bottom. Click a card to fly to it, open its story, images and record links, and light up its line down to you. Drag to move; scroll to pan; pinch, double-click, or hold Ctrl (⌘ on a Mac) and scroll to zoom. On a phone: drag with one finger, pinch to zoom, tap a card. Switch to <b>Timeline</b> to see the same people as one story in date order.</p>
         <div class="flow-legend">
           <span><span class="chip c-proven">Proven</span> a record states the link</span>
           <span><span class="chip c-likely">Likely</span> records fit, nothing states it</span>
@@ -242,6 +341,7 @@
     <div class="fhint">Big cards: your direct line · small cards: their brothers and sisters</div>
     <aside class="fdrawer" id="flowDrawer" aria-label="Person details"></aside>
   </div>
+  <div class="tlview" id="tlView" hidden></div>
   <div class="wrap" style="margin-top:28px">
     <details class="fold">
       <summary>Research notes <small>the latest finds and where each generation lived</small></summary>
@@ -456,7 +556,7 @@
           <tr><td>Peter A. Diliberto, 1923–2004, Watertown MA</td><td>Son of Charles Diliberto and Rose Ianelli</td><td>Excluded. Right name, wrong family. His obituary looked like the grandfather until the dates and state ruled him out.</td><td><a href="https://www.devitofuneralhomes.com/obituaries/Peter-A-Diliberto?obId=32985258">DeVito</a></td></tr>
           <tr><td>Peter J. Diliberto, 1984–2020, Naugatuck CT</td><td>Son of a Peter Diliberto of New York</td><td>Excluded. Wrong generation.</td><td><a href="https://www.fordfh.com/obituaries/peter-j-diliberto">Alderson-Ford</a></td></tr>
           <tr><td>Maria G. Diliberto, d. 2026, Spencerport NY</td><td>From Villalba, Sicily; married a Peter Diliberto</td><td>Excluded. Villalba is in the province of Palermo, a long way from Sciacca, so this is a different Sicilian family with a shared surname.</td><td><a href="https://falvofuneralhome.com/tribute/details/5904/Maria-Diliberto/obituary.html">Falvo</a></td></tr>
-          <tr><td>Anthony J. Diliberto, 1920–2012, Norristown PA</td><td>Son of Charles and Mary Bondi</td><td>Excluded. Pennsylvania family.</td><td><a href="https://www.timesherald.com/obituaries/anthony-diliberto-east-norriton-pa/">Times Herald</a></td></tr>
+          <tr><td>Anthony J. Diliberto, 1920–2012, Norristown PA</td><td>Son of Charles and Mary Bondi</td><td>Not a direct ancestor. A Norristown family with Sciacca surnames, possibly cousins; see “Same name, different men” on the Dilibertos tab.</td><td><a href="https://www.timesherald.com/obituaries/anthony-diliberto-east-norriton-pa/">Times Herald</a></td></tr>
           <tr><td>New Jersey death index, Anthony Diliberto, b. 8 Feb 1927, d. 28 Mar 2010</td><td>New Jersey death, 2010; served in the Navy 1944–46</td><td>Leading candidate for your grandfather, nothing more. His wife’s obituary does not name his death year, so this needs one more document.</td><td><a href="https://sortedbyname.com/letter_d/diliberto/index_1.html">index transcript</a></td></tr>
           <tr><td>Muriel F. Gould, 1928–2021, Brooklyn</td><td>Married Jerry Hurwitz; daughters Jodie and Deena</td><td>Excluded. Wrong dates, wrong husband, no Susan. Your Muriel is the 1921–2016 woman in Paramus.</td><td><a href="https://www.capenews.net/falmouth/obituaries/muriel-f-gould/article_1257da98-7a1d-543a-8ae4-4e019af310f9.html">Cape News</a></td></tr>
           <tr><td>Benjamin Gewirtzman, 1924–2020, Mount Moriah, Fairview NJ; Army, March 1943</td><td>Real man, real service record, wrong grave</td><td>Excluded as your grandfather. Not buried with Muriel. Kept as the best example of a near-miss.</td><td><a href="https://sortedbyname.com/letter_g/gewirtzman/index_1.html">index transcript</a></td></tr>
@@ -576,6 +676,9 @@
           <tr><td><strong>Michael Diliberto</strong>, 1883–1966</td><td>Anthony’s father, your dad’s grandfather</td></tr>
           <tr><td><strong>Michael Diliberto</strong>, son of Charles</td><td>Your dad’s first cousin (confirmed by your dad)</td></tr>
           <tr><td><strong>Michael Diliberto</strong>, son of Maurice</td><td>Your dad’s other first cousin of the same name (confirmed by your dad)</td></tr>
+          <tr><td><strong>Charles C. Diliberto</strong>, 1911–2005</td><td>Anthony’s eldest brother, the barber</td></tr>
+          <tr><td><strong>Charles Di Liberto</strong> of Keystone Concrete Co., Hatboro (1959)</td><td>Anthony’s <strong>cousin</strong>, not his brother. Ran a concrete business for many years (confirmed by your dad, Dec 2026). A 1959 obituary calls him a brother-in-law of Leonard A. Tornetta. His father, one of Michael’s brothers, is not yet known.</td></tr>
+          <tr><td><strong>Charles and Mary (Bondi) Diliberto</strong>, Norristown, and their son <strong>Charles</strong></td><td><strong>Open.</strong> Parents of Anthony J. Diliberto (1920–2012), who ran Diliberto’s Food Market in Norristown with his late brother Charles; sisters Sadie Cusamano and Catherine Santangelo. Bondi and Santangelo are both Sciacca surnames in your own line, so this family may be related, but nothing links them yet (my inference). The food market doesn’t match the concrete firm. <a href="https://www.timesherald.com/obituaries/anthony-diliberto-east-norriton-pa/" target="_blank" rel="noopener">Obituary</a></td></tr>
           <tr><td><strong>Michael C. Diliberto</strong>, 1928–1990</td><td><strong>Not family.</strong> Buried at St Patrick’s, Norristown, but in another section; your dad doesn’t know him</td></tr>
           <tr><td><strong>Anthony Charles Diliberto</strong>, 1927–2002</td><td><strong>Not family.</strong> Born in Queens to Salvatore Diliberto and Carmela Pavone, buried in Florida; your dad doesn’t know him</td></tr>
           <tr><td><strong>Anthony Diliberto</strong>, 1927–2010</td><td><strong>Not family.</strong> New Jersey death index; wrong dates for Anthony</td></tr>
@@ -883,7 +986,7 @@
 <footer>
   <div class="wrap">
     <details class="fold"><summary>Update history</summary>
-    Updated 13 December 2026: the tree is now drawn with D3 (smooth zoom, fly-to, and a highlighted line down to you). Newspaper finds added: Maurice’s tennis career, 1946–1967; Charles’s probable 1940 Washington marriage licence; Benjamin’s Albany youth, 1943 commission and 1968 death notice, which names Susan; Samuel Gewirtzman’s 1961 obituary and his wife Fannie Elson; Muriel’s maiden name corrected to Liebowitz (confirmed by your mom; Gould was the earlier family account); Michael’s Sons of Italy lodge; and Family story pages 4, 7, 8 and 9. Earlier:
+    Updated 13 December 2026: the tree is now drawn with D3 (smooth zoom, fly-to, and a highlighted line down to you). Your dad confirmed the Hatboro concrete Charles was Anthony’s cousin, not his brother, and that the 1946 maid of honor fits Josephine. The tree now has a Timeline view and works better on phones. Newspaper finds added: Maurice’s tennis career, 1946–1967; Charles’s probable 1940 Washington marriage licence; Benjamin’s Albany youth, 1943 commission and 1968 death notice, which names Susan; Samuel Gewirtzman’s 1961 obituary and his wife Fannie Elson; Muriel’s maiden name corrected to Liebowitz (confirmed by your mom; Gould was the earlier family account); Michael’s Sons of Italy lodge; and Family story pages 4, 7, 8 and 9. Earlier:
     Working file, updated 12 December 2026. The tree tab is now a zoomable chart with one card per person, each with its story, images and record links. New Lanzotti finds: Michele Sabato’s 1824 birth, his sister Antonia’s 1856 death, Gaetana Mazzarella’s 1824 birth (her mother was Maddalena Pucillo, not Pirillo) and uncle Antonio’s son Luciano (died 1859). Italy tab rebuilt from the original records: Diliberto line proven by the 1900 and 1905 ship lists back to Mario Deliberto and Filippa Bondì (married Sciacca 1846); Scatamacchia line proven back to Antonio Scatamacchia and Maria Teresa Bianco (married Lavello 1828); Ann’s father was Domenico “Frank” Barbella of San Giorgio la Montagna, Benevento, not Lavello. Earlier note: both Italian hometowns named, <strong>Lavello</strong>, province of Potenza, Basilicata, for the Scatamacchia side — Naples was the port of departure, not the home — and <strong>Sciacca</strong>, province of Agrigento, Sicily, for the Dilibertos, from your father. Ida and her sister Gerimina, known as Jenny, were both born in Lavello, Gerimina on 11 January 1899, and both married in New York. Neil, not Noel. Anthony Barbella, Anne’s brother, has dates, 1926 to 2019, and his obituary names their parents, Frank Barbella and Ida Scatamacchia; his wife was Clare O’Brien, not Claire. Muriel Gould identified as 1921–2016 and Benjamin J. Gewirtzman as 1918–1968, both in one plot at Beth-El, Paramus. The 1924–2020 Benjamin moved to excluded, right name, wrong grave; so did Ida Scinto Barbella, the boxer’s mother, and Jennie Berlangieri Scatamacchia, who married into the name. You are David; Lauren is your sister; Michael and Christopher Clark are Ellen’s sons.
   </details>
   </div>
@@ -1075,7 +1178,7 @@ tony: { n:'Anthony R. “Tony” Barbella', g:'m', d:'1926 – 2019', dd:'16 Sep
   bio:`<p>Ann’s younger brother. His 2019 obituary calls him “the son of Italian immigrants, Ida (Scatamacchia) and Frank Barbella” and names “his sister Ann Diliberto of Bethlehem, PA”. That one paragraph named both of Ann’s parents.</p><p>WWII army; a surveyor who took a civil engineering degree at night at Brooklyn Polytech, licensed in thirty states, and worked on the original Tappan Zee Bridge. Married Clare O’Brien at Tavern on the Green in 1957; five children (Frank, Don, Elizabeth, Elaine, Brian), your father’s first cousins. Buried St. Ann Cemetery, Hampton NJ.</p>`,
   links:[['Find his 2019 obituary (Martin Funeral Home, Clinton NJ)','https://www.google.com/search?q=Anthony+R.+Barbella+obituary+2019+Martin+Funeral+Home']] },
 charles: { n:'Charles C. Diliberto', g:'m', d:'1911 – 2005', dd:'23 Jul 1911 – 6 Apr 2005', pl:'Norristown, PA', s:'proven', f:'michaelD', m:'maryT',
-  bio:`<p>Anthony’s eldest brother, a barber by profession, trained in his father Michael’s shop at 243 East Main Street, Norristown (confirmed by your dad, Dec 2026). His obituary names his parents as Michael and Mary (Tornetta) Diliberto. Buried at St Patrick’s, Norristown, in Circle Ring 2, Lot 14, the same lot as his parents. Named Charles, the English form of Calogero, after his Diliberto grandfather. Had a son named Michael (told by you).</p><p><strong>In the papers (probably him):</strong> the <em>Washington Post</em> marriage licences of 18 July 1940 include “Charles C. Diliberto, 27, Norristown, Pa., and Florence Alice Miller Leake, 28, 540 Thirteenth street northeast”, with the Rev. L. J. Sheban to officiate. Same name, middle initial and town; the age is a year or two low (he turned 29 that week), a common slip. <a href="https://fultonhistory.com/Newspaper%205/Washington%20DC%20Post/Washington%20DC%20Post%201940/Washington%20DC%20Post%201940-07-18_23408_27.pdf" target="_blank" rel="noopener">Page</a></p><p><strong>Unverified lead:</strong> a 1959 Philadelphia <em>Inquirer</em> obituary of Leonard A. Tornetta, founder of Tornetta Motor Trucks, says he had just left Keystone Concrete Co., Hatboro, “operated by a brother-in-law, Charles Di Liberto”. That could be this Charles (Leonard was a Tornetta, like Charles’s mother) or another; not checked further.</p>`,
+  bio:`<p>Anthony’s eldest brother, a barber by profession, trained in his father Michael’s shop at 243 East Main Street, Norristown (confirmed by your dad, Dec 2026). His obituary names his parents as Michael and Mary (Tornetta) Diliberto. Buried at St Patrick’s, Norristown, in Circle Ring 2, Lot 14, the same lot as his parents. Named Charles, the English form of Calogero, after his Diliberto grandfather. Had a son named Michael (told by you).</p><p><strong>In the papers (probably him):</strong> the <em>Washington Post</em> marriage licences of 18 July 1940 include “Charles C. Diliberto, 27, Norristown, Pa., and Florence Alice Miller Leake, 28, 540 Thirteenth street northeast”, with the Rev. L. J. Sheban to officiate. Same name, middle initial and town; the age is a year or two low (he turned 29 that week), a common slip. <a href="https://fultonhistory.com/Newspaper%205/Washington%20DC%20Post/Washington%20DC%20Post%201940/Washington%20DC%20Post%201940-07-18_23408_27.pdf" target="_blank" rel="noopener">Page</a></p><p><strong>Not this Charles:</strong> a 1959 Philadelphia <em>Inquirer</em> obituary of Leonard A. Tornetta, founder of Tornetta Motor Trucks, says he had just left Keystone Concrete Co., Hatboro, “operated by a brother-in-law, Charles Di Liberto”. Your dad says that was a different Charles: a <em>cousin</em> of Anthony’s, who ran a concrete business for many years (Dec 2026). So the family had two Charleses of the same generation, both probably named after grandfather Calogero: this one, the barber, and the cousin with the concrete firm. Which of Michael’s brothers was the cousin’s father is not yet known; the “Di Liberto” spelling points, as a guess only, to a branch that kept the Italian form, such as Filippo’s.</p>`,
   imgs:[IMG.monumentWinter],
   links:[['Obituary index QVTT-G54H',FS('QVTT-G54H')],['Social Security file',FS('6K92-N2DZ')],['Grave index',FS('ZR1K-NTMM')],['Find a Grave 210388445',FG('210388445/charles-c-diliberto')],['FamilySearch tree L1CD-4DB',FT('L1CD-4DB')]] },
 sadie: { n:'Sadie Diliberto', g:'f', d:'dates unknown', s:'proven', f:'michaelD', m:'maryT',
@@ -1088,7 +1191,7 @@ maurice: { n:'Maurice J. “Morris” Diliberto', g:'m', d:'1918 – 2004', pl:'
   bio:`<p>Anthony’s brother. He is “Morris” in his father’s 1940 census household, and his Social Security file names his mother as Accursia Tornetta. His grave is most likely Maurice J. Diliberto, 1918–2004, St Patrick’s, Norristown, wife Catherine M. Zampino (1921–2004). One volunteer has linked that grave to a different family, so the grave identification is Likely. Had a son named Michael (told by you).</p><p><strong>The tennis player (found in the papers, Dec 2026):</strong> the Philadelphia <em>Inquirer</em> sports pages carry a “Maurice DiLiberto” (sometimes Diliberto or Morris) of Norristown in local tennis tournaments for more than twenty years, from 1946 to 1967, often at the Plymouth Country Club. Most results are early-round losses to seeded or college players, which is what a keen club player’s record looks like. The highlights:</p><ul><li><strong>Spring 1951:</strong> at the Norristown championship on the Elmwood Park courts, “first outdoor tournament of the season”: “Maurice Diliberto, Norristown, defeated George Kline, Havertown, <strong>6-0, 6-0</strong>.” <a href="https://fultonhistory.com/Newspapers%2023/Philadelphia%20PA%20Inquirer/Philadelphia%20PA%20Inquirer%201951/Philadelphia%20PA%20Inquirer%201951%20-%206672.pdf" target="_blank" rel="noopener">Page</a></li><li><strong>July 1949:</strong> doubles quarter-final of the Montgomery County Open with partner George Corson of Plymouth Meeting. <a href="https://fultonhistory.com/Newspapers%2023/Philadelphia%20PA%20Inquirer/Philadelphia%20PA%20Inquirer%201949/Philadelphia%20PA%20Inquirer%201949%20a%20-%204800.pdf" target="_blank" rel="noopener">Page</a></li><li><strong>July 1952:</strong> quarter-final of the Norristown city championship, taking a Brown University player, Fred Ryder, to three sets. <a href="https://fultonhistory.com/Newspapers%2023/Philadelphia%20PA%20Inquirer/Philadelphia%20PA%20Inquirer%201952/Philadelphia%20PA%20Inquirer%201952%20e%20-%201680.pdf" target="_blank" rel="noopener">Page</a></li><li><strong>July 1967:</strong> still entering at 49, in the Eastern States clay court championship at the Idle Hour Tennis Club. <a href="https://fultonhistory.com/Newspaper%205/Philadelphia%20PA%20Inquirer/Philadelphia%20PA%20Inquirer%201967/Philadelphia%20PA%20Inquirer%201967%2009707.pdf" target="_blank" rel="noopener">Page</a></li></ul><p>Sixteen items in all. No other Maurice Diliberto of Norristown turns up, so this is very probably him, though no article gives his age or parents.</p>`,
   imgs:[IMG.maurice], links:[['Social Security file (mother Accursia Tornetta)',FS('6K3H-ZXJR')],['1940 census',FS('KQC8-Z5S')],['Find a Grave 119761031',FG('119761031/maurice-j-diliberto')]] },
 josephine: { n:'Josephine Diliberto', g:'f', d:'b. after 1918', s:'proven', f:'michaelD', m:'maryT',
-  bio:`<p>Anthony’s sister, in her father’s 1940 census household. Probably named after the baby Josephine who died in 1918. Buried under her married name, which is unknown.</p><p><strong>Unverified lead:</strong> a 1962 Conshohocken <em>Recorder</em> anniversary item recalls a wedding of 12 January 1946 at which “Josephine Diliberto, of Hatboro, formerly of Norristown, was maid of honor”. Hatboro also comes up for a Charles Di Liberto in 1959, so the family may have had a foothold there. <a href="https://digitalarchives.powerlibrary.org/papd/islandora/object/papd:pcofl-creco_19032" target="_blank" rel="noopener">Page</a></p>`,
+  bio:`<p>Anthony’s sister, in her father’s 1940 census household. Probably named after the baby Josephine who died in 1918. Buried under her married name, which is unknown.</p><p><strong>In the papers (probably her; your dad agrees it fits):</strong> a 1962 Conshohocken <em>Recorder</em> anniversary item recalls a wedding of 12 January 1946 at which “Josephine Diliberto, of Hatboro, formerly of Norristown, was maid of honor”. Your dad says Josephine was one of his father’s sisters and probably was a maid of honor for someone then. Hatboro also fits: Anthony’s cousin Charles Di Liberto ran a concrete company there in 1959, which your dad confirms, so the family had a foothold in the town. <a href="https://digitalarchives.powerlibrary.org/papd/islandora/object/papd:pcofl-creco_19032" target="_blank" rel="noopener">Page</a></p>`,
   links:[['1940 census',FS('KQC8-Z5S')]] },
 brother: { n:'A brother, name unknown', g:'m', d:'died aged about 6', s:'told', f:'michaelD', m:'maryT',
   bio:`<p>Told by you: died of rheumatic fever at about six. Not among the graves listed in the family lot. A Pennsylvania death certificate would give his name; the state’s death indexes from 1906 are free.</p>` },
@@ -1330,6 +1433,51 @@ calogeroF: { n:'Calogero Falco', g:'m', d:'1700s', pl:'Sciacca', s:'proven', bio
 mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p>Giuseppe Falco’s mother, named in the 1820 marriage.</p>`, links:[['Marriage 1820',FS('QPQ8-SL2C')]] },
 };
 
+/* Timeline moments beyond births and deaths (those come from each person's dates).
+   Every line is taken from the person cards, which carry the sources.
+   kind: move | marry | paper | record | hist.  Never add living people here: this file is not trimmed for the shared copy. */
+const EVENTS = [
+  { date:'14 May 1828', kind:'marry', who:['antonioS','mariaTB'], t:'Antonio Scatamacchia marries Maria Teresa Bianco in Lavello. They will have eleven children; Mauro is the sixth.' },
+  { date:'24 Nov 1846', kind:'marry', who:['marioD','filippaB'], t:'Mario Deliberto marries Filippa Bondì in Sciacca. She is twenty years younger.' },
+  { date:'17 Mar 1861', kind:'hist', t:'The Kingdom of Italy is proclaimed. Sciacca, Lavello and San Giorgio, all in the old Kingdom of the Two Sicilies, become Italian.' },
+  { date:'1866', kind:'marry', who:['mauro'], t:'Mauro Scatamacchia’s first marriage, to Maria Lucia Catapano, in Lavello.' },
+  { date:'13 Mar 1880', kind:'marry', who:['mauro','caterina'], t:'Mauro Scatamacchia, now a widower, marries Caterina Piacentino of Barile, in Lavello.' },
+  { date:'1883–84', kind:'move', who:['onofrio'], t:'Onofrio Di Liberto lands at New Orleans, the first of the family known to cross.' },
+  { date:'1891', kind:'marry', who:['onofrio'], t:'Onofrio marries Vita Catagnano in New Orleans; the record names his parents, Mario and Filippa Bondì.' },
+  { date:'1 Jan 1892', kind:'hist', t:'Ellis Island opens in New York harbour. Most of the family’s crossings to New York land there.' },
+  { date:'6 Jul 1900', kind:'move', who:['michaelD','filippo'], t:'Michele, 16, and Filippo, 18, arrive in New York on the <em>Spartan Prince</em>, farm hands from Sciacca, going to “my uncle Di Liberto Onofrio” in Norristown.', src:'Ship list' },
+  { date:'1904', kind:'move', who:['nicola'], t:'Nicola Barbella, 19, a tailor, sails on the <em>Victoria</em> to his uncle at 193 Hester Street, New York. The first Barbella to leave.', src:'Ship list' },
+  { date:'May 1905', kind:'move', who:['calogero','francesca','filippa','antonino'], t:'Calogero, 52, and Francesca sail from Palermo on the <em>Italia</em> with their two youngest, to join their sons at 223 Fogg Street, Norristown.', src:'Ship list' },
+  { date:'about 1905', kind:'move', who:['anthonyT'], t:'Anthony Tornetta comes to America (year from the 1920 census).' },
+  { date:'1915', kind:'record', who:['mario'], t:'Mario Di Liberto, the eldest brother, is naturalized in New York.' },
+  { date:'Aug 1915', kind:'move', who:['luciaS'], t:'Lucia Scatamacchia Fuggetta, 32, sails on the <em>Duca d’Aosta</em> with her two small daughters to her husband in Newark. Her flat becomes the family’s landing point.', src:'Ship list' },
+  { date:'Mar 1916', kind:'move', who:['giorgio','domenicoE'], t:'Giorgio, a tailor, and Domenico, a hairdresser, come from Buenos Aires to New York on the <em>Vestris</em>.', src:'Ship list' },
+  { date:'6 Apr 1917', kind:'hist', t:'The United States enters the First World War. Michael Diliberto’s draft card names his wife, Accursia.' },
+  { date:'29 Nov 1919', kind:'paper', who:['michaelD'], t:'<em>La Libera Parola</em> lists “Michele Diliberto” as delegate of the Sons of Italy lodge <em>Antonio Meucci No. 506</em>, Norristown.', src:'Library of Congress' },
+  { date:'Dec 1919', kind:'move', who:['luciaL','angela','domenico'], t:'Lucia Lanzotti, widowed, 59, sails to Boston on the <em>Canopic</em> with Angela and Domenico, the future Frank, to her son Giorgio in the Bronx.', src:'Ship list' },
+  { date:'Jan 1920', kind:'record', who:['michaelD','pete','charles','sadie'], t:'The census finds Michael and Mary in Norristown with Sadie, Antonio and Charles.' },
+  { date:'8 Jan 1920', kind:'move', who:['ida'], t:'Ida Scatamacchia, 16, arrives at Ellis Island alone on the <em>Caserta</em>, 5 ft 3, having paid her own passage, going to her sister Lucia on East 122nd Street.', src:'Ship list' },
+  { date:'14 Nov 1920', kind:'paper', who:['michaelD','filippo'], t:'Michele and Filippo Di Liberto are on the guest list of a Norristown Sons of Italy banquet.', src:'<em>La Libera Parola</em>' },
+  { date:'20 Sep 1922', kind:'move', who:['geremina'], t:'Jenny Scatamacchia and her husband Donato Iacoviello, a mason, arrive on the <em>Colombo</em>, going to the Fuggettas’ flat.', src:'Ship list' },
+  { date:'24 Nov 1923', kind:'marry', who:['domenico','ida'], t:'Domenico “Frank” Barbella marries Ida Scatamacchia in Manhattan.' },
+  { date:'May 1924', kind:'hist', t:'The Immigration Act sharply cuts arrivals from Italy and Eastern Europe. Every Italian crossing on this timeline came before it.' },
+  { date:'about 1928', kind:'move', who:['shmuel'], t:'Samuel Gewirtzman, born in Poland, settles in Albany, New York, where he will co-found the House of Montague furniture firm.' },
+  { date:'Oct 1929', kind:'hist', t:'Wall Street crashes and the Great Depression begins.' },
+  { date:'May 1935', kind:'paper', who:['benjamin'], t:'Benjamin Gewirtzman plays first violin in the Albany high-school orchestra.', src:'<em>Knickerbocker Press</em>' },
+  { date:'1 Apr 1940', kind:'record', who:['michaelD','pete','maurice','josephine'], t:'The census finds Michael in Norristown with Mary, Josephine, “Morris” and Anthony.' },
+  { date:'18 Jul 1940', kind:'paper', who:['charles'], t:'A Washington, DC marriage licence for “Charles C. Diliberto, 27, Norristown, Pa.” and Florence Alice Miller Leake (probably him).', src:'<em>Washington Post</em>' },
+  { date:'7 Dec 1941', kind:'hist', t:'Pearl Harbor: the United States enters the Second World War.' },
+  { date:'21 Apr 1943', kind:'paper', who:['benjamin'], t:'Benjamin graduates from the Army Air Forces Technical Training Command School at Yale and is commissioned a second lieutenant.', src:'<em>Knickerbocker News</em>' },
+  { date:'12 Jan 1946', kind:'paper', who:['josephine'], t:'“Josephine Diliberto, of Hatboro, formerly of Norristown” is maid of honor at a wedding (recalled in a 1962 anniversary item). Probably Anthony’s sister; your dad agrees it fits.', src:'Conshohocken <em>Recorder</em>' },
+  { date:'1959', kind:'paper', who:[], t:'Anthony’s cousin Charles Di Liberto (not his brother Charles) runs Keystone Concrete Co. in Hatboro, named in a Tornetta obituary. Your dad confirms the concrete business.', src:'Philadelphia <em>Inquirer</em>' },
+  { date:'14 May 1948', kind:'hist', t:'Israel is founded. By 1961 Samuel Gewirtzman has two brothers and a sister living in Tel Aviv.' },
+  { date:'1 Apr 1950', kind:'record', who:['benjamin'], t:'The census finds Benjamin’s household in Bergen County, New Jersey.' },
+  { date:'Spring 1951', kind:'paper', who:['maurice'], t:'At the Norristown championship, the season’s first outdoor tournament, “Maurice Diliberto, Norristown, defeated George Kline, Havertown, 6-0, 6-0.”', src:'<em>Philadelphia Inquirer</em>' },
+  { date:'15 Dec 1955', kind:'hist', who:['tony'], t:'The Tappan Zee Bridge opens across the Hudson. Tony Barbella worked on it.' },
+  { date:'1957', kind:'marry', who:['tony'], t:'Tony Barbella marries at Tavern on the Green, New York. They stay married over sixty years.' },
+  { date:'Jul 1967', kind:'paper', who:['maurice'], t:'Maurice, 49, is still entering tournaments: the Eastern States clay court championship.', src:'<em>Philadelphia Inquirer</em>' },
+];
+
 (function () {
   'use strict';
   const P = PEOPLE, ROOT = 'david';
@@ -1515,7 +1663,8 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   const cardList = Object.keys(cards).map(id => Object.assign({ id }, cards[id]));
   const bands = Array.from({ length: maxL + 1 }, (_, i) => i);
   const px = v => v + 'px';
-  let built = false, viewed = false, svg = null;
+  let built = false, viewed = false, svg = null, mode = 'tree';
+  const sheet = () => window.matchMedia('(max-width: 640px)').matches;
 
   function fillCard(c) {
     const d = this, id = c.id, p = P[id], st = p.s || 'unknown';
@@ -1604,8 +1753,10 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   }
   function centerOn(id, k) {
     const c = cards[id]; if (!c) return;
-    k = k || Math.max(T.k, 0.85);
-    flyTo(at(viewW() / 2 - (c.x + c.w / 2) * k, shell.clientHeight / 2 - (c.y + c.h / 2) * k, k));
+    const open = drawer.classList.contains('open'), ph = sheet();
+    k = k || Math.max(T.k, ph ? 0.6 : 0.85);
+    const vw = ph ? shell.clientWidth : viewW(), vh = shell.clientHeight - (ph && open ? drawer.offsetHeight : 0);
+    flyTo(at(vw / 2 - (c.x + c.w / 2) * k, Math.max(60, vh) / 2 - (c.y + c.h / 2) * k, k));
   }
   function startView() {
     const c = cards[ROOT], vw = shell.clientWidth, vh = shell.clientHeight, k = vw < 700 ? 0.5 : 0.72;
@@ -1643,6 +1794,10 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
     fact('Dates', p.dd || p.d); fact('Places', p.pl); fact('Generation', direct(id) ? 'Gen ' + (level[id] + 1) + ', your direct line' : null);
     if (p.half) fact('Half-sibling', p.half);
     drawer.appendChild(facts);
+    const acts = el('div', 'dacts');
+    if (mode === 'timeline' && cards[id]) { const b = el('button', 'dact', 'Show on the tree'); b.onclick = () => { setMode('tree'); setTimeout(() => go(id), 60); }; acts.appendChild(b); }
+    if (mode === 'tree' && tlHas(id)) { const b = el('button', 'dact', 'See on the timeline'); b.onclick = () => { setMode('timeline'); tlFocus(id); }; acts.appendChild(b); }
+    if (acts.childNodes.length) drawer.appendChild(acts);
     if (p.living) drawer.appendChild(el('div', 'dliving', 'Living person: details kept private.'));
     if ((p.imgs || []).length) {
       drawer.appendChild(el('h4', '', 'Images'));
@@ -1673,6 +1828,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   function close() { drawer.classList.remove('open'); selected = null; light(null); }
   function go(id) {
     if (!cards[id]) return;
+    if (mode === 'timeline') { open(id); return; }
     open(id); centerOn(id);
     const cd = stage.select(`.fcard[data-id="${id}"]`).node();
     if (cd) { cd.classList.remove('pulse'); void cd.offsetWidth; cd.classList.add('pulse'); }
@@ -1694,15 +1850,167 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   q.addEventListener('change', find);
   q.addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
 
+  /* ── timeline ── */
+  const tlView = document.getElementById('tlView');
+  const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  function tlParse(s) {
+    if (!s) return null; s = s.trim();
+    if (/after|before|young|living|unknown|aged|alive|\d00s|born /.test(s)) return null;
+    let note = ''; s = s.replace(/\s*\(([^)]*)\)/g, (m, a) => { note = a; return ''; });
+    s = s.replace(/^(b\.|died)\s*/, '').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+/, '');
+    const ci = s.indexOf(','), place = ci >= 0 ? s.slice(ci + 1).trim() : '';
+    let date = (ci >= 0 ? s.slice(0, ci) : s).trim();
+    const about = /^(about|c\.)\s|\?$/.test(date); date = date.replace(/^(about|c\.)\s*/, '').replace(/\?$/, '');
+    const ym = date.match(/\b(1[5-9]\d\d|20\d\d)\b/); if (!ym) return null;
+    const y = +ym[1]; let k = y + 0.5, md = '', yl = String(y), m, exact = false;
+    if ((m = date.match(/^(\d{1,2})\s+([A-Z][a-z]{2})[a-z]*\.?\s+\d{4}$/)) && MON[m[2]] !== undefined) { k = y + (MON[m[2]] + (m[1] - 1) / 31) / 12; md = m[1] + ' ' + m[2]; exact = true; }
+    else if ((m = date.match(/^([A-Z][a-z]{2})[a-z]*\.?\s+\d{4}$/)) && MON[m[1]] !== undefined) { k = y + (MON[m[1]] + 0.5) / 12; md = m[1]; }
+    else if ((m = date.match(/^(Spring|Summer|Autumn|Fall|Winter)\s+\d{4}$/))) { k = y + { Winter: 0.05, Spring: 0.3, Summer: 0.55, Autumn: 0.8, Fall: 0.8 }[m[1]]; md = m[1]; }
+    else if ((m = date.match(/^\d{4}(–\d{2,4})$/))) yl = y + m[1];
+    if (about) md = 'about';
+    return { y, k, md, yl, about, exact, place, note };
+  }
+  function ageAt(B, D) {
+    let a = D.exact && B.exact ? Math.floor(D.k - B.k + 1e-6) : D.y - B.y;
+    return a < 0 || a > 115 ? '' : (B.about || !(D.exact && B.exact) ? 'aged about ' : 'aged ') + a;
+  }
+  const ORDER = { hist: 0, move: 1, record: 2, paper: 3, marry: 4, born: 5, died: 6 };
+  const KIND = { born: 'Born', died: 'Died', move: 'On the move', marry: 'Married', paper: 'In the papers', record: 'On record', hist: 'Meanwhile in the world' };
+  const TL = [];
+  Object.keys(cards).forEach(id => {
+    const p = P[id], str = p.dd || p.d || '';
+    let [a, b] = str.split(/\s+–\s+/);
+    if (/^died\b/.test(a || '')) { b = a; a = null; }
+    const B = tlParse(a), D = tlParse(b);
+    if (B) TL.push(Object.assign({}, B, { kind: 'born', who: [id] }));
+    if (D) TL.push(Object.assign({}, D, { kind: 'died', who: [id], age: B ? ageAt(B, D) : '' }));
+  });
+  (typeof EVENTS !== 'undefined' ? EVENTS : []).forEach(e => {
+    const d = tlParse(e.date); if (!d) return;
+    TL.push(Object.assign({}, d, { kind: e.kind, t: e.t, src: e.src, who: (e.who || []).filter(id => has(id) && cards[id]) }));
+  });
+  TL.sort((a, b) => a.k - b.k || ORDER[a.kind] - ORDER[b.kind]);
+  const tlHas = id => TL.some(e => e.kind !== 'hist' && e.who.includes(id));
+
+  // sides of the family: one per grandparent
+  function sideOf(id) {
+    if (direct(id)) { if (level[id] < 2) return null; let x = id; while (level[x] > 2) x = below[x]; return x; }
+    const g = Object.values(groups).find(o => o.sibs.includes(id)); if (g) return sideOf(g.main);
+    const e = extra.find(o => o.sibs.includes(id)); return e ? sideOf(e.parent) : null;
+  }
+  const SIDE_NAMES = { pete: 'Diliberto', ann: 'Barbella & Scatamacchia', benjamin: 'Gewirtzman', muriel: 'Liebowitz' };
+  const SIDE_COL = ['#9c4a2f', '#4f6b4f', '#4a4f8a', '#a8762a'];
+  const sides = Object.keys(level).filter(id => level[id] === 2).sort((a, b) => cards[a].x - cards[b].x)
+    .map((id, i) => ({ id, name: SIDE_NAMES[id] || P[id].n.split(' ').pop(), col: SIDE_COL[i % 4] }));
+  const sideCol = id => { const s = sides.find(o => o.id === sideOf(id)); return s ? s.col : ''; };
+
+  const F0 = { line: 'all', side: 'all', world: true, q: '' };
+  let F = Object.assign({}, F0), tlBuilt = false;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const pBtn = id => `<button class="tl-p" data-go="${id}">${esc(P[id].n)}</button>`;
+  function tlKeep(e) {
+    if (e.kind === 'hist') return F.world && !F.q;
+    if (F.line === 'direct' && !e.who.some(direct)) return false;
+    if (F.side !== 'all' && !e.who.some(id => sideOf(id) === F.side)) return false;
+    if (F.q) { const q = F.q.toLowerCase(); if (!e.who.some(id => (P[id].n + ' ' + (P[id].alias || '')).toLowerCase().includes(q))) return false; }
+    return true;
+  }
+  function tlRender() {
+    const list = tlView.querySelector('.tl-list'), out = [];
+    const shown = TL.filter(tlKeep); let dec = null;
+    shown.forEach(e => {
+      const d = Math.floor(e.y / 10) * 10;
+      if (d !== dec) { dec = d; out.push(`<li class="tl-dec"><span>${d}s</span></li>`); }
+      const col = e.who.length ? sideCol(e.who[0]) : '';
+      let text, meta = '';
+      if (e.kind === 'born' || e.kind === 'died') {
+        const id = e.who[0];
+        text = pBtn(id) + (e.place ? ', ' + esc(e.place) : '') + (e.kind === 'died' && e.age ? ` <span class="tl-age">${e.age}</span>` : '');
+        meta = esc(rel[id] || '') + (e.note ? ` · ${esc(e.note)}` : '');
+      } else {
+        text = e.t;
+        meta = e.who.map(id => pBtn(id) + (rel[id] ? ` <span>${esc(rel[id])}</span>` : '')).map(x => `<span class="tl-who">${x}</span>`).join('') + (e.src ? `<span class="tl-src">Source: ${e.src}</span>` : '');
+      }
+      out.push(`<li class="tl-ev k-${e.kind}" data-who="${e.who.join(' ')}"${col ? ` style="--side:${col}"` : ''}>` +
+        `<div class="tl-when"><b>${e.yl}</b>${e.md ? `<span>${e.md}</span>` : ''}</div><div class="tl-mark"></div>` +
+        `<div class="tl-what"><div class="tl-kind">${KIND[e.kind] || ''}</div><div class="tl-text">${text}</div>${meta ? `<div class="tl-meta">${meta}</div>` : ''}</div></li>`);
+    });
+    list.innerHTML = out.join('') || '<li class="tl-empty">Nothing matches these filters.</li>';
+    const ys = shown.filter(e => e.kind !== 'hist').map(e => e.y);
+    tlView.querySelector('.tl-count').textContent = ys.length ? `${shown.length} moments, ${Math.min(...ys)} to ${Math.max(...ys)}` : '';
+    tlView.querySelectorAll('[data-line]').forEach(b => b.setAttribute('aria-pressed', b.dataset.line === F.line));
+    tlView.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === F.side));
+    tlView.querySelector('.tl-world input').checked = F.world;
+    const qi = tlView.querySelector('.tl-q'); if (qi.value !== F.q) qi.value = F.q;
+  }
+  function tlBuild() {
+    if (tlBuilt || !tlView) return; tlBuilt = true;
+    tlView.innerHTML = `<div class="wrap"><div class="tl-controls">
+      <div class="seg" role="group" aria-label="Who"><button data-line="all">Everyone</button><button data-line="direct">Direct line</button></div>
+      <div class="tl-sides" role="group" aria-label="Side of the family"><button class="tl-side" data-side="all">All sides</button>${sides.map(s => `<button class="tl-side" data-side="${s.id}" style="--c:${s.col}"><i></i>${esc(s.name)}</button>`).join('')}</div>
+      <label class="tl-world"><input type="checkbox"> World events</label>
+      <input class="tl-q" type="search" placeholder="Filter by name…" aria-label="Filter by name">
+    </div><p class="tl-count"></p><ol class="tl-list"></ol></div>`;
+    tlView.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.go) { tlView.querySelectorAll('.tl-ev.sel').forEach(x => x.classList.remove('sel')); const li = b.closest('.tl-ev'); if (li) li.classList.add('sel'); open(b.dataset.go); }
+      else if (b.dataset.line) { F.line = b.dataset.line; tlRender(); }
+      else if (b.dataset.side) { F.side = b.dataset.side; tlRender(); }
+    });
+    tlView.querySelector('.tl-world input').addEventListener('change', e => { F.world = e.target.checked; tlRender(); });
+    tlView.querySelector('.tl-q').addEventListener('input', e => { F.q = e.target.value.trim(); tlRender(); });
+    tlRender();
+  }
+  function tlFocus(id) {
+    let li = tlView.querySelector(`.tl-ev[data-who~="${id}"]`);
+    if (!li) { F = Object.assign({}, F0); tlRender(); li = tlView.querySelector(`.tl-ev[data-who~="${id}"]`); }
+    if (!li) return;
+    tlView.querySelectorAll('.tl-ev.sel').forEach(x => x.classList.remove('sel'));
+    li.classList.add('sel'); li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
+    if (sheet()) close();
+    setTimeout(() => { const r = li.getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY - (window.innerHeight - r.height) / 2)); }, 30);
+  }
+  const vbtns = document.querySelectorAll('.vtoggle button');
+  function setMode(m) {
+    if (!tlView || m === mode) return;
+    mode = m;
+    vbtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m));
+    shell.hidden = m !== 'tree'; tlView.hidden = m !== 'timeline';
+    if (m === 'timeline') { tlBuild(); document.body.appendChild(drawer); drawer.classList.add('fixed'); }
+    else { shell.appendChild(drawer); drawer.classList.remove('fixed'); show(); }
+    if (drawer.classList.contains('open') && selected) open(selected);
+    try { history.replaceState(null, '', m === 'timeline' ? '#timeline' : location.pathname + location.search); } catch (e) {}
+  }
+  vbtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.v)));
+
   function show() {
     if (!built) { build(); built = true; apply(); }
     if (!viewed && shell.clientWidth > 0) { startView(); viewed = true; }
   }
   window.FLOW_show = show;
   window.FLOW_go = go;
-  document.querySelectorAll('button.tab').forEach(t => t.addEventListener('click', () => { if (t.dataset.p === 'tree') setTimeout(show, 0); }));
+  document.querySelectorAll('button.tab').forEach(t => t.addEventListener('click', () => {
+    if (t.dataset.p === 'tree') { if (mode === 'tree') setTimeout(show, 0); }
+    else if (drawer.classList.contains('fixed')) close();
+  }));
   window.addEventListener('resize', () => { if (viewed) apply(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  if (location.hash === '#timeline') setMode('timeline');
+})();
+
+/* Phone helpers: tables become stacked cards, the long header note folds, the active tab scrolls into view. */
+(function () {
+  document.querySelectorAll('table').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    if (!heads.length) return;
+    t.classList.add('stack');
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (heads[i]) td.setAttribute('data-label', heads[i]); }));
+  });
+  const note = document.querySelector('header .meter span');
+  if (note) { note.classList.add('fold3'); note.addEventListener('click', () => note.classList.toggle('more')); }
+  document.querySelectorAll('button.tab').forEach(t => t.addEventListener('click', () => {
+    try { t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }));
 })();
 
 
