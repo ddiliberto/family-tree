@@ -86,7 +86,7 @@
   .fglabels{position:absolute; left:0; top:0; bottom:0; width:0; pointer-events:none; z-index:3}
   .fglabel{position:absolute; left:10px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#8d8272; background:rgba(243,237,226,.92); padding:3px 8px; border-radius:99px; border:1px solid var(--line); white-space:nowrap; transform:translateY(5px); opacity:.9}
   .fglabel b{color:var(--ink); font-weight:600}
-  .fgroup{position:absolute; border:1px dashed #cdbfa8; border-radius:14px; background:rgba(255,253,248,.35)}
+  .fgroup{position:absolute; border:0; border-radius:14px; background:transparent}
   .fgroup .glbl{position:absolute; left:12px; top:3px; right:12px; font-size:10.5px; color:#9a8d79; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.02em}
   #flowSvg{position:absolute; left:0; top:0; overflow:visible; pointer-events:none}
   #flowSvg path{fill:none; stroke:#a5927a; stroke-width:2}
@@ -312,8 +312,7 @@
     <div class="flow-intro">
       <div class="vtoggle" role="group" aria-label="View"><button data-v="tree" aria-pressed="true">Tree</button><button data-v="timeline" aria-pressed="false">Timeline</button></div>
       <details class="fold">
-        <summary>How to read this tree</summary>
-        <p>One card per person: the oldest generation at the top, you at the bottom. Click a card to fly to it, open its story, images and record links, and light up its line down to you. Drag to move; scroll to pan; pinch, double-click, or hold Ctrl (⌘ on a Mac) and scroll to zoom. On a phone: drag with one finger, pinch to zoom, tap a card. Switch to <b>Timeline</b> to see the same people as one story in date order.</p>
+        <summary>What the colours mean</summary>
         <div class="flow-legend">
           <span><span class="chip c-proven">Proven</span> a record states the link</span>
           <span><span class="chip c-likely">Likely</span> records fit, nothing states it</span>
