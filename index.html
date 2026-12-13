@@ -150,6 +150,24 @@
   .fdrawer .dfam span.k{font-size:11px; color:var(--soft); width:100%; margin-top:4px}
   .fdrawer .dliving{font-size:12px; background:#f2f4f7; border:1px solid #d6dae0; border-radius:8px; padding:6px 9px; color:var(--slate); margin-top:8px}
   @media (max-width:640px){ .flow-shell{height:72vh} .fhint{display:none} .ftools input{width:150px} }
+  .lbox{position:fixed; inset:0; z-index:1000; background:rgba(20,17,14,.92); display:none}
+  .lbox.open{display:block}
+  html.lbon{overflow:hidden}
+  .lbstage{position:absolute; inset:0 0 54px 0; overflow:hidden; display:flex; align-items:center; justify-content:center; cursor:zoom-out}
+  .lbstage img{max-width:calc(100vw - 120px); max-height:calc(100vh - 80px); object-fit:contain; cursor:zoom-in; box-shadow:0 10px 40px rgba(0,0,0,.5); background:#f5efe4; transition:opacity .2s}
+  .lbox.loading .lbstage img{opacity:.75}
+  .lbox.zoom .lbstage{overflow:auto; display:block; cursor:auto}
+  .lbox.zoom .lbstage img{max-width:none; max-height:none; cursor:zoom-out; display:block; margin:0 auto}
+  .lbox button{position:absolute; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:30px; line-height:1; width:48px; height:48px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .lbox button:hover{background:rgba(255,255,255,.25)}
+  .lbox button[hidden]{display:none}
+  .lbx{top:12px; right:14px}
+  .lbp{left:12px; top:calc(50% - 51px)} .lbn{right:12px; top:calc(50% - 51px)}
+  .lbbar{position:absolute; left:0; right:0; bottom:0; height:54px; display:flex; align-items:center; gap:16px; padding:0 18px; color:#e9e2d6; font-size:13.5px; border-top:1px solid rgba(255,255,255,.1)}
+  .lbcap{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .lbcount,.lbhint{color:#a99f90; white-space:nowrap}
+  .lbopen{color:#f0c9a8; white-space:nowrap; text-decoration:none}
+  @media (max-width:700px){ .lbhint{display:none} .lbstage img{max-width:100vw} .lbp,.lbn{top:auto; bottom:64px} }
 /*FLOW-CSS-END*/
 </style>
 </head>
@@ -184,7 +202,7 @@
 <!--FLOW:START-->
     <div class="flow-intro">
       <div>
-        <p>One card per person, oldest generation at the top. Click a card for the story, images and every record link. Drag to move; scroll to pan; pinch or hold Ctrl (⌘ on a Mac) and scroll to zoom.</p>
+        <p>One card per person: you at the top, each older generation below. Click a card for the story, images and every record link. Drag to move; scroll to pan; pinch or hold Ctrl (⌘ on a Mac) and scroll to zoom.</p>
         <div class="flow-legend">
           <span><span class="chip c-proven">Proven</span> a record states the link</span>
           <span><span class="chip c-likely">Likely</span> records fit, nothing states it</span>
@@ -736,7 +754,7 @@
         <thead><tr><th>Person or record</th><th>What it says</th><th>Status</th></tr></thead>
         <tbody>
           <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPRB-S3GK">Birth of Domenico Barbella, 27 Oct 1901, act 89</a></td><td>San Giorgio la Montagna (today San Giorgio del Sannio), province of Benevento. Father <strong>Antonio Barbella</strong>, 49, broker, Via Casale 11; mother <strong>Lucia Lanzotti</strong>, housewife. Witness Antonio Lanzotti, 33, carpenter. <a href="https://antenati.cultura.gov.it/ark:/12657/an_ua2669286/wbbojMg">Page image on Antenati</a> (page 61 of the 1901 register). The FamilySearch index misreads the mother as “Landolfi”.</td><td>Proven, read on the page</td></tr>
-          <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQJ">Boston arrival, 1919</a></td><td>Sailed Naples 10 Dec 1919, arrived Boston 23 Dec 1919, list 13, lines 9–11: <a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQF">Lucia Lanzotti, 59</a>, widow (“Barbella” written above her name), with <strong>Angela Barbella, 20</strong>, and <strong>Domenico Barbella, 18</strong>, tailor, all from S. Giorgio. Lucia is going to “son Giorgio Barbella, 295 E 149 St, N.Y.”; the two young ones to their brother. Nearest relative left behind: her brother Giorgio (Lanzotti). Pages: left · right</td><td>Proven, read on the page</td></tr>
+          <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQJ">Boston arrival, 1919</a></td><td>Sailed Naples 10 Dec 1919, arrived Boston 23 Dec 1919, list 13, lines 9–11: <a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQF">Lucia Lanzotti, 59</a>, widow (“Barbella” written above her name), with <strong>Angela Barbella, 20</strong>, and <strong>Domenico Barbella, 18</strong>, tailor, all from S. Giorgio. Lucia is going to “son Giorgio Barbella, 295 E 149 St, N.Y.”; the two young ones to their brother. Nearest relative left behind: her brother Giorgio (Lanzotti). Pages: <a href="manifests/1919-12-23_Canopic-Boston_Lucia-Angela-Domenico-Barbella_p1.jpg">left</a> · <a href="manifests/1919-12-23_Canopic-Boston_Lucia-Angela-Domenico-Barbella_p2.jpg">right</a></td><td>Proven, read on the page</td></tr>
           <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:Q2C2-BNL1">Marriage, Manhattan, 24 Nov 1923, cert. 39541</a></td><td>Domenico Barbella, 22, son of Antonio and “Lucia Langotta” (Lanzotti, misheard), married <a href="https://www.familysearch.org/ark:/61903/1:1:Q2C2-BN16">Ida Scatamacchia</a></td><td>Proven</td></tr>
           <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:WCNZ-R76Z">WWII draft card</a></td><td>Dominick Frank Barbella, born 28 Oct 1901, Italy; tailor, Nimrod Tailors, Bronx; contact Ida</td><td>Proven</td></tr>
           <tr><td><a href="https://www.familysearch.org/ark:/61903/1:1:X768-RSW">1930 census, Bronx</a> and <a href="https://www.familysearch.org/ark:/61903/1:1:KQ25-CTQ">1940 census</a></td><td>Frank, 29; wife (indexed “Edith”), 28; Angelina, 5; Antonio, 4</td><td>Proven. Angelina is Ann.</td></tr>
@@ -750,12 +768,12 @@
       <table>
         <thead><tr><th>Child</th><th>Italy</th><th>America</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Nicola</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPRD-XPWZ">born 10 Dec 1884</a> (indexed “Barbelli”)</td><td>First to leave: <em>Victoria</em>, Naples to New York, 13 Apr 1904, aged 19, tailor, joining his uncle Giovanni Camerlengo, 193 Hester St (<a href="https://www.familysearch.org/ark:/61903/1:1:JF1H-L26">record</a>, page, line 8). Head of the 1920 Bronx household that took in his mother and siblings (<a href="https://www.familysearch.org/ark:/61903/1:1:MJG5-24G">1920 census</a>). <a href="https://www.familysearch.org/ark:/61903/1:1:Q2CV-7JDJ">Married Marie Deneayo, Bronx, 14 Mar 1936</a>, aged 51, parents “Anthony and Lucy Lauzotti”</td><td>Proven</td></tr>
+          <tr><td>Nicola</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPRD-XPWZ">born 10 Dec 1884</a> (indexed “Barbelli”)</td><td>First to leave: <em>Victoria</em>, Naples to New York, 13 Apr 1904, aged 19, tailor, joining his uncle Giovanni Camerlengo, 193 Hester St (<a href="https://www.familysearch.org/ark:/61903/1:1:JF1H-L26">record</a>, <a href="manifests/1904-04-13_Victoria_Nicola-Barbella_p1.jpg">page</a>, line 8). Head of the 1920 Bronx household that took in his mother and siblings (<a href="https://www.familysearch.org/ark:/61903/1:1:MJG5-24G">1920 census</a>). <a href="https://www.familysearch.org/ark:/61903/1:1:Q2CV-7JDJ">Married Marie Deneayo, Bronx, 14 Mar 1936</a>, aged 51, parents “Anthony and Lucy Lauzotti”</td><td>Proven</td></tr>
           <tr><td>Adelina</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPT6-N2HH">born 24 Feb 1887</a></td><td><strong>Went to Argentina, not New York.</strong> In 1916 her brothers named “sister Adela Barbella” as their nearest relative there, at a place I read as Teodelina, on the F.C.S. railway (unverified reading)</td><td>Proven (Italy) · Likely (Argentina)</td></tr>
           <tr><td>Giuseppe</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QR6Q-T2N2">born 27 Jun 1889</a></td><td>not yet found</td><td>Proven (Italy)</td></tr>
           <tr><td>Antonia</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPTN-XVQN">born 3 Nov 1891</a></td><td>not yet found</td><td>Proven (Italy)</td></tr>
           <tr><td>Giorgio “George”</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:QPR5-M6KJ">born 23 May 1893</a></td><td>Lived in Buenos Aires first, as a tailor; sailed to New York on the <em>Vestris</em> with Domenico, arriving 10 Mar 1916 (<a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VY8">record</a>). Married Gaetanina Tartaglia, 17, Bronx, 26 Jun 1920 (<a href="https://www.familysearch.org/ark:/61903/1:1:2448-GSR">cert. 3154</a>; also indexed as <a href="https://www.familysearch.org/ark:/61903/1:1:Q2CV-9XZ6">27 Feb 1921</a>), parents Antonio and “Lucy Langotti”. Their baby Lucia, born June 1922, died Feb 1923 (<a href="https://www.familysearch.org/ark:/61903/1:1:2WLJ-F2T">2WLJ-F2T</a>)</td><td>Proven</td></tr>
-          <tr><td>Domenico (the elder)</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:Q5PK-G83Z">born 14 Dec 1895</a></td><td><strong>He lived.</strong> A hairdresser in Buenos Aires, he sailed with Giorgio on the <em>Vestris</em>, Ellis Island 10 Mar 1916, aged 20, born “S. Giorgio”, going to “brother Nicola Barbella, 131 Thompson St” (<a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VYZ">record</a>; left · right pages). In the 1920 census he is “Domenick, 24” in Nicola’s house, next to “Frank, 18”. Probably the <a href="https://www.familysearch.org/ark:/61903/1:1:Q2C2-PV7Z">Dominick Barbella who married Lina Pascucci, Bronx, 21 Jan 1924</a></td><td>Proven (marriage: Likely)</td></tr>
+          <tr><td>Domenico (the elder)</td><td><a href="https://www.familysearch.org/ark:/61903/1:1:Q5PK-G83Z">born 14 Dec 1895</a></td><td><strong>He lived.</strong> A hairdresser in Buenos Aires, he sailed with Giorgio on the <em>Vestris</em>, Ellis Island 10 Mar 1916, aged 20, born “S. Giorgio”, going to “brother Nicola Barbella, 131 Thompson St” (<a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VYZ">record</a>; <a href="manifests/1916-03-10_Vestris_Giorgio-and-Domenico-Barbella_p1.jpg">left</a> · <a href="manifests/1916-03-10_Vestris_Giorgio-and-Domenico-Barbella_p2.jpg">right</a> pages). In the 1920 census he is “Domenick, 24” in Nicola’s house, next to “Frank, 18”. Probably the <a href="https://www.familysearch.org/ark:/61903/1:1:Q2C2-PV7Z">Dominick Barbella who married Lina Pascucci, Bronx, 21 Jan 1924</a></td><td>Proven (marriage: Likely)</td></tr>
           <tr><td>Angela</td><td><a href="https://antenati.cultura.gov.it/ark:/12657/an_ud2668551">born 8 Nov 1898, act 101</a>, a twin, at Via Casale 16</td><td>Came with her mother on the <em>Canopic</em>, Boston, Dec 1919, aged 20. <a href="https://www.familysearch.org/ark:/61903/1:1:Q2C2-GR18">Married Giuseppe Di Costanza, Bronx, 24 Sep 1923</a>, parents Antonio and “Lucia Lanzotte”</td><td>Proven (America)</td></tr>
           <tr><td>Clementina</td><td><a href="https://antenati.cultura.gov.it/ark:/12657/an_ud2668554">born 8 Nov 1898, act 102</a>, Angela’s twin</td><td>not on any ship list; may have died young</td><td>Proven (Italy)</td></tr>
           <tr><td><strong>Domenico, Ann’s father</strong></td><td><a href="https://antenati.cultura.gov.it/ark:/12657/an_ua2669286/wbbojMg">born 27 Oct 1901, act 89</a></td><td>married Ida Scatamacchia, Manhattan, 24 Nov 1923</td><td>Proven</td></tr>
@@ -804,15 +822,15 @@
       <table>
         <thead><tr><th>Arrival</th><th>Who</th><th>What the page says</th><th>Pages</th></tr></thead>
         <tbody>
-          <tr><td><em>Spartan Prince</em>, New York, 6 Jul 1900</td><td>Filippo, 18, and Michele, 16, Di Liberto, of Sciacca (<a href="https://www.familysearch.org/ark:/61903/1:1:JXDC-Z2J">JXDC-Z2J</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:JXDC-Z2N">JXDC-Z2N</a>)</td><td>Lines 3–4. Going to Norristown, to their uncle Onofrio Di Liberto</td><td>page</td></tr>
-          <tr><td><em>Victoria</em>, New York, 13 Apr 1904</td><td>Nicola Barbella, 19, tailor, of S. Giorgio la M. (<a href="https://www.familysearch.org/ark:/61903/1:1:JF1H-L26">JF1H-L26</a>)</td><td>Line 8. Joining uncle Giovanni Camerlengo, 193 Hester St; had $8</td><td>page</td></tr>
-          <tr><td><em>Italia</em>, Palermo to New York, 8 May 1905</td><td>Calogero Di Liberto, 52, his wife, Filippa, 11, and Antonino, 8 (<a href="https://www.familysearch.org/ark:/61903/1:1:JFQD-HWR">JFQD-HWR</a>)</td><td>Lines 6–9. Going to their sons Filippo, Michele and Calogero, 223 Fogg St, Norristown</td><td>page</td></tr>
-          <tr><td><em>Duca d’Aosta</em>, Naples 28 Jul 1915, New York 9 Aug 1915</td><td>Lucia Scatamacchia, 32, “married Fuggetta”, of Lavello, with daughters Adelina, 8, and Giuseppina, 2 (<a href="https://www.familysearch.org/ark:/61903/1:1:JJW5-B48">JJW5-B48</a>)</td><td>Lines 18–20. Ida’s older sister. Nearest relative: her father Mauro Scatamacchia, Lavello, so Mauro was still alive in 1915. Going to her husband Bernardo Fuggetta in Newark, N.J. (She had been booked on the <em>Caserta</em> in June, but her lines are crossed out: that page.)</td><td>left · right</td></tr>
-          <tr><td><em>Vestris</em>, Buenos Aires to New York, 10 Mar 1916</td><td>Domenico, 20, hairdresser, and Giorgio, 22, tailor, Barbella (<a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VYZ">JJ4X-VYZ</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VY8">JJ4X-VY8</a>)</td><td>Lines 15–16. Lived in Buenos Aires; born “S. Giorgio”. Left behind sister Adela in Argentina; going to brother Nicola, 131 Thompson St</td><td>left · right</td></tr>
-          <tr><td><em>Canopic</em>, Naples to Boston, 23 Dec 1919</td><td>Lucia Lanzotti, 59, Angela, 20, and Domenico (Frank), 18, Barbella (<a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQF">23XN-VQF</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQJ">23XN-VQJ</a>)</td><td>Lines 9–11. Going to son Giorgio, 295 E 149 St, Bronx</td><td>left · right</td></tr>
-          <tr><td><em>Caserta</em>, Naples to New York, 8 Jan 1920</td><td>Ida Scatamacchia, 16, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:J6FT-DZK">J6FT-DZK</a>, indexed “Scatanaicchia”)</td><td>List 18, line 3. Nearest relative: brother Antonio, Lavello. Joining sister Lucia, 163 E 122nd St; released to her brother-in-law Fuggetta. Height 5 ft 3. Paid her own passage, had $25</td><td>left · right</td></tr>
-          <tr><td><em>Ferdinando Palasciano</em>, New York, 28 Aug 1920</td><td>Antonino Scatamacchia, 18, joiner, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:J6XP-TZQ">J6XP-TZQ</a>)</td><td>Line 14. Father Mauro, Via V. Emanuele 8, Lavello; going to cousin Mauro Scatamacchia, 4 Garfield St, Haverhill, Mass. Probably a cousin of Ida, not the “brother Antonio” on her list: with Ida born Dec 1902, the ages barely fit</td><td>left · right</td></tr>
-          <tr><td><em>Colombo</em>, Naples 7 Sep 1922, New York 20 Sep 1922</td><td>Donato Iacoviello, 22, mason, and his wife <strong>Geremia (Jenny), 25</strong>, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:JNQ5-JZH">JNQ5-JZH</a>)</td><td>List 26, lines 11–12. Going to brother-in-law Bernardo Fuggetta, 163 E 122nd St, the same flat Ida went to in 1920. Jenny is not indexed under her own name, which is why earlier searches missed her</td><td>left · right</td></tr>
+          <tr><td><em>Spartan Prince</em>, New York, 6 Jul 1900</td><td>Filippo, 18, and Michele, 16, Di Liberto, of Sciacca (<a href="https://www.familysearch.org/ark:/61903/1:1:JXDC-Z2J">JXDC-Z2J</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:JXDC-Z2N">JXDC-Z2N</a>)</td><td>Lines 3–4. Going to Norristown, to their uncle Onofrio Di Liberto</td><td><a href="manifests/1900-07-06_Spartan-Prince_Michele-and-Filippo-Diliberto_p1.jpg">page</a></td></tr>
+          <tr><td><em>Victoria</em>, New York, 13 Apr 1904</td><td>Nicola Barbella, 19, tailor, of S. Giorgio la M. (<a href="https://www.familysearch.org/ark:/61903/1:1:JF1H-L26">JF1H-L26</a>)</td><td>Line 8. Joining uncle Giovanni Camerlengo, 193 Hester St; had $8</td><td><a href="manifests/1904-04-13_Victoria_Nicola-Barbella_p1.jpg">page</a></td></tr>
+          <tr><td><em>Italia</em>, Palermo to New York, 8 May 1905</td><td>Calogero Di Liberto, 52, his wife, Filippa, 11, and Antonino, 8 (<a href="https://www.familysearch.org/ark:/61903/1:1:JFQD-HWR">JFQD-HWR</a>)</td><td>Lines 6–9. Going to their sons Filippo, Michele and Calogero, 223 Fogg St, Norristown</td><td><a href="manifests/1905-05-08_Italia_Calogero-Diliberto-family_p1.jpg">page</a></td></tr>
+          <tr><td><em>Duca d’Aosta</em>, Naples 28 Jul 1915, New York 9 Aug 1915</td><td>Lucia Scatamacchia, 32, “married Fuggetta”, of Lavello, with daughters Adelina, 8, and Giuseppina, 2 (<a href="https://www.familysearch.org/ark:/61903/1:1:JJW5-B48">JJW5-B48</a>)</td><td>Lines 18–20. Ida’s older sister. Nearest relative: her father Mauro Scatamacchia, Lavello, so Mauro was still alive in 1915. Going to her husband Bernardo Fuggetta in Newark, N.J. (She had been booked on the <em>Caserta</em> in June, but her lines are crossed out: <a href="manifests/1915-06_Caserta_Lucia-Scatamacchia-CROSSED-OUT-did-not-sail.jpg">that page</a>.)</td><td><a href="manifests/1915-08-09_Duca-dAosta_Lucia-Scatamacchia-Fuggetta_p1.jpg">left</a> · <a href="manifests/1915-08-09_Duca-dAosta_Lucia-Scatamacchia-Fuggetta_p2.jpg">right</a></td></tr>
+          <tr><td><em>Vestris</em>, Buenos Aires to New York, 10 Mar 1916</td><td>Domenico, 20, hairdresser, and Giorgio, 22, tailor, Barbella (<a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VYZ">JJ4X-VYZ</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:JJ4X-VY8">JJ4X-VY8</a>)</td><td>Lines 15–16. Lived in Buenos Aires; born “S. Giorgio”. Left behind sister Adela in Argentina; going to brother Nicola, 131 Thompson St</td><td><a href="manifests/1916-03-10_Vestris_Giorgio-and-Domenico-Barbella_p1.jpg">left</a> · <a href="manifests/1916-03-10_Vestris_Giorgio-and-Domenico-Barbella_p2.jpg">right</a></td></tr>
+          <tr><td><em>Canopic</em>, Naples to Boston, 23 Dec 1919</td><td>Lucia Lanzotti, 59, Angela, 20, and Domenico (Frank), 18, Barbella (<a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQF">23XN-VQF</a>, <a href="https://www.familysearch.org/ark:/61903/1:1:23XN-VQJ">23XN-VQJ</a>)</td><td>Lines 9–11. Going to son Giorgio, 295 E 149 St, Bronx</td><td><a href="manifests/1919-12-23_Canopic-Boston_Lucia-Angela-Domenico-Barbella_p1.jpg">left</a> · <a href="manifests/1919-12-23_Canopic-Boston_Lucia-Angela-Domenico-Barbella_p2.jpg">right</a></td></tr>
+          <tr><td><em>Caserta</em>, Naples to New York, 8 Jan 1920</td><td>Ida Scatamacchia, 16, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:J6FT-DZK">J6FT-DZK</a>, indexed “Scatanaicchia”)</td><td>List 18, line 3. Nearest relative: brother Antonio, Lavello. Joining sister Lucia, 163 E 122nd St; released to her brother-in-law Fuggetta. Height 5 ft 3. Paid her own passage, had $25</td><td><a href="manifests/1920-01-08_Caserta_Ida-Scatamacchia_p1.jpg">left</a> · <a href="manifests/1920-01-08_Caserta_Ida-Scatamacchia_p2.jpg">right</a></td></tr>
+          <tr><td><em>Ferdinando Palasciano</em>, New York, 28 Aug 1920</td><td>Antonino Scatamacchia, 18, joiner, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:J6XP-TZQ">J6XP-TZQ</a>)</td><td>Line 14. Father Mauro, Via V. Emanuele 8, Lavello; going to cousin Mauro Scatamacchia, 4 Garfield St, Haverhill, Mass. Probably a cousin of Ida, not the “brother Antonio” on her list: with Ida born Dec 1902, the ages barely fit</td><td><a href="manifests/1920-08-28_Ferdinando-Palasciano_Antonino-Scatamacchia_p1.jpg">left</a> · <a href="manifests/1920-08-28_Ferdinando-Palasciano_Antonino-Scatamacchia_p2.jpg">right</a></td></tr>
+          <tr><td><em>Colombo</em>, Naples 7 Sep 1922, New York 20 Sep 1922</td><td>Donato Iacoviello, 22, mason, and his wife <strong>Geremia (Jenny), 25</strong>, of Lavello (<a href="https://www.familysearch.org/ark:/61903/1:1:JNQ5-JZH">JNQ5-JZH</a>)</td><td>List 26, lines 11–12. Going to brother-in-law Bernardo Fuggetta, 163 E 122nd St, the same flat Ida went to in 1920. Jenny is not indexed under her own name, which is why earlier searches missed her</td><td><a href="manifests/1922-09-20_Colombo_Donato-Iacoviello-and-Geremina_p1.jpg">left</a> · <a href="manifests/1922-09-20_Colombo_Donato-Iacoviello-and-Geremina_p2.jpg">right</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -1387,7 +1405,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   const rowH = [], rowTop = [];
   for (let l = 0; l <= maxL; l++) rowH[l] = Math.max(0, ...all.filter(g => g.level === l).map(g => g.h));
   let yy = 70;
-  for (let l = maxL; l >= 0; l--) { rowTop[l] = yy; yy += rowH[l] + RGAP; }
+  for (let l = 0; l <= maxL; l++) { rowTop[l] = yy; yy += rowH[l] + RGAP; } // you at the top, ancestors below
   const stageH = yy - RGAP + 90;
   Object.values(groups).forEach(g => { g.y = rowTop[g.level]; });
 
@@ -1457,22 +1475,22 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
     svg.id = 'flowSvg'; svg.setAttribute('width', stageW); svg.setAttribute('height', stageH);
     const path = (d, cls) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); if (cls) p.setAttribute('class', cls); svg.appendChild(p); };
     Object.keys(groups).forEach(id => {
-      const p = P[id], c = cards[id], cx = c.x + CW / 2, busY = rowTop[level[id]] - RGAP / 2;
+      const p = P[id], c = cards[id], cx = c.x + CW / 2, lv = level[id], busY = rowTop[lv] + rowH[lv] + RGAP / 2, cb = c.y + CH;
       const f = has(p.f) ? cards[p.f] : null, m = has(p.m) ? cards[p.m] : null;
       if (f && m) {
         const y = f.y + CH / 2, mx = (f.x + CW + m.x) / 2;
         path(`M${f.x + CW},${y}H${m.x}`, 'couple');
         const ci = document.createElementNS(NS, 'circle'); ci.setAttribute('cx', mx); ci.setAttribute('cy', y); ci.setAttribute('r', 4.5); svg.appendChild(ci);
-        path(`M${mx},${y}V${busY}H${cx}V${c.y}`);
+        path(`M${mx},${y}V${busY}H${cx}V${cb}`);
       } else if (f || m) {
         const q = f || m, qg = groups[p.f && has(p.f) ? p.f : p.m], qx = q.x + CW / 2;
-        path(`M${qx},${qg.y + qg.h}V${busY}H${cx}V${c.y}`);
+        path(`M${qx},${q.y}V${busY}H${cx}V${cb}`);
       }
     });
     extra.forEach(g => {
       const pc = cards[g.parent], pg = Object.values(groups).find(o => o.sibs.includes(g.parent));
-      const sx = pc.x + pc.w / 2, busY = rowTop[g.level] - RGAP / 2 - 14;
-      path(`M${sx},${pc.y + pc.h}V${pg.y + pg.h}V${busY}H${g.x + g.w / 2}V${g.y}`, 'cousin');
+      const sx = pc.x + pc.w / 2, busY = rowTop[g.level] + rowH[g.level] + RGAP / 2 + 14;
+      path(`M${sx},${pc.y}V${pg.y}V${busY}H${g.x + g.w / 2}V${g.y + g.h}`, 'cousin');
     });
     stage.appendChild(svg);
     // cards
@@ -1539,7 +1557,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   function startView() {
     const c = cards[ROOT], vw = shell.clientWidth, vh = shell.clientHeight;
     S.k = vw < 700 ? 0.5 : 0.72;
-    S.x = vw / 2 - (c.x + CW / 2) * S.k; S.y = vh - 70 - (c.y + CH) * S.k; apply();
+    S.x = vw / 2 - (c.x + CW / 2) * S.k; S.y = 40 - (c.y - LBL) * S.k; apply();
   }
 
   /* ── drawer ── */
@@ -1571,7 +1589,7 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
       drawer.appendChild(el('h4', '', 'Images'));
       const g = el('div', 'dgal');
       p.imgs.forEach(([src, cap], i) => {
-        const a = el('a', i === 0 ? 'big' : ''); 
+        const a = el('a', i === 0 ? 'big' : ''); a.href = src; a.target = '_blank'; a.rel = 'noopener';
         const im = el('img'); im.src = thumb(src); im.alt = cap; im.loading = 'lazy';
         im.onerror = () => { if (im.src !== thumb(src)) im.src = thumb(src); };
         a.appendChild(im); a.appendChild(document.createTextNode(cap)); g.appendChild(a);
@@ -1667,6 +1685,61 @@ mariaTu: { n:'Maria Tulone', g:'f', d:'1700s', pl:'Sciacca', s:'proven', bio:`<p
   document.querySelectorAll('button.tab').forEach(t => t.addEventListener('click', () => { if (t.dataset.p === 'tree') setTimeout(show, 0); }));
   window.addEventListener('resize', () => { if (viewed) apply(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
+
+/* Lightbox: any link to a local image (tree drawer or the other tabs) opens full size in the page. */
+(function () {
+  const isImg = a => a && a.getAttribute('href') && /^(?!https?:|\/\/)[^#?]+\.(jpe?g|png)$/i.test(a.getAttribute('href'));
+  const thumbOf = p => (typeof THUMBS !== 'undefined' && THUMBS[p]) || '';
+  const box = document.createElement('div'); box.className = 'lbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<div class="lbstage"><img alt=""></div>' +
+    '<button class="lbx" aria-label="Close">×</button><button class="lbp" aria-label="Previous">‹</button><button class="lbn" aria-label="Next">›</button>' +
+    '<div class="lbbar"><span class="lbcap"></span><span class="lbcount"></span><span class="lbhint">Click the image for full size</span><a class="lbopen" target="_blank" rel="noopener">Open original ↗</a></div>';
+  document.body.appendChild(box);
+  const stage = box.querySelector('.lbstage'), img = stage.querySelector('img'), cap = box.querySelector('.lbcap'),
+        cnt = box.querySelector('.lbcount'), open = box.querySelector('.lbopen'), prev = box.querySelector('.lbp'), next = box.querySelector('.lbn');
+  let set = [], k = 0, lastFocus = null;
+  function capOf(a) { const im = a.querySelector('img'); return (im && im.alt) || a.textContent.trim() || a.getAttribute('href').split('/').pop(); }
+  function draw() {
+    const a = set[k], src = a.getAttribute('href');
+    box.classList.remove('zoom'); box.classList.add('loading');
+    const t = thumbOf(src); img.src = t || src; img.alt = capOf(a);
+    const full = new Image(); full.onload = () => { if (set[k] === a) { img.src = src; box.classList.remove('loading'); } };
+    full.onerror = () => box.classList.remove('loading'); full.src = src;
+    cap.textContent = capOf(a); open.href = src;
+    cnt.textContent = set.length > 1 ? (k + 1) + ' of ' + set.length : '';
+    prev.hidden = next.hidden = set.length < 2;
+  }
+  function show(a) {
+    const grp = a.closest('.dgal, p, li, td, figure, .spec, section') || document.body;
+    set = [...grp.querySelectorAll('a[href]')].filter(isImg); k = Math.max(0, set.indexOf(a));
+    lastFocus = document.activeElement; box.classList.add('open'); document.documentElement.classList.add('lbon'); draw(); box.querySelector('.lbx').focus();
+  }
+  function hide() { box.classList.remove('open', 'zoom'); document.documentElement.classList.remove('lbon'); img.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+  const step = d => { if (set.length > 1) { k = (k + d + set.length) % set.length; draw(); } };
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!isImg(a) || box.contains(a)) return;
+    e.preventDefault(); e.stopPropagation(); show(a);
+  }, true);
+  box.querySelector('.lbx').onclick = hide; prev.onclick = () => step(-1); next.onclick = () => step(1);
+  stage.addEventListener('click', e => {
+    if (e.target !== img) { hide(); return; }
+    const zoomed = box.classList.toggle('zoom');
+    if (zoomed) { const r = img.getBoundingClientRect(); requestAnimationFrame(() => {
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      stage.scrollLeft = fx * img.offsetWidth - stage.clientWidth / 2; stage.scrollTop = fy * img.offsetHeight - stage.clientHeight / 2; }); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); hide(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  }, true);
+  let sx = null; // swipe on phones
+  stage.addEventListener('touchstart', e => { const vz = window.visualViewport && window.visualViewport.scale > 1.02; sx = vz || box.classList.contains('zoom') || e.touches.length > 1 ? null : e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (sx === null || e.touches.length) { sx = null; return; } const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
 })();
 
 </script>
