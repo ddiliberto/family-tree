@@ -113,7 +113,7 @@
   .fav.m{background-color:#e7ecf1} .fav.f{background-color:#f3e7e7}
   .fbody{min-width:0; flex:1; display:flex; flex-direction:column}
   .frel{font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--rust); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .fname{font-family:Georgia,serif; font-weight:600; font-size:14px; line-height:1.2; margin:1px 0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .fname{font-family:Georgia,serif; font-weight:400; font-size:14px; line-height:1.2; margin:1px 0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .fdates{font-size:11.5px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .fplace{font-size:11px; color:#8d8272; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .fmeta{margin-top:auto; display:flex; align-items:center; gap:6px; font-size:10.5px; color:#8d8272; white-space:nowrap}
@@ -1697,7 +1697,7 @@ const EVENTS = [
       .style('left', g => px(g.gridX - g.x)).style('right', 'auto').style('max-width', g => px(g.gridW));
     svg = stage.append('svg').attr('id', 'flowSvg').attr('width', stageW).attr('height', stageH);
     svg.selectAll('path').data(links).join('path').attr('d', l => l.d).attr('class', l => l.cls);
-    svg.selectAll('circle').data(dots).join('circle').attr('cx', o => o.x).attr('cy', o => o.y).attr('r', 4.5);
+    svg.selectAll('circle').data([]).join('circle').attr('cx', o => o.x).attr('cy', o => o.y).attr('r', 4.5);
     stage.selectAll('div.fcard').data(cardList, c => c.id).join('div')
       .attr('class', c => 'fcard ' + (c.main ? 'main' : 'sib') + ' s-' + (P[c.id].s || 'unknown') + (c.id === ROOT ? ' me' : ''))
       .attr('data-id', c => c.id).attr('title', c => P[c.id].n + (rel[c.id] ? ' · ' + rel[c.id] : ''))
