@@ -141,7 +141,6 @@
   .ftools button{appearance:none; font:inherit; font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; color:var(--ink); box-shadow:0 1px 3px rgba(35,31,26,.08)}
   .ftools button:hover{border-color:#bba98d}
   .ftools input{font:inherit; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); width:210px}
-  .fhint{position:absolute; right:86px; bottom:24px; z-index:4; font-size:11.5px; color:#8d8272; background:rgba(250,246,239,.9); padding:4px 9px; border-radius:8px; border:1px solid var(--line)}
   .fdrawer{position:absolute; top:0; right:0; bottom:0; width:min(420px,92vw); background:var(--card); border-left:1px solid var(--line); box-shadow:-10px 0 30px rgba(35,31,26,.12); z-index:8; transform:translateX(105%); transition:transform .22s ease; overflow-y:auto; padding:18px 20px 30px; user-select:text; -webkit-user-select:text}
   .fdrawer.open{transform:none}
   .fdrawer .x{position:sticky; top:0; float:right; appearance:none; border:1px solid var(--line); background:var(--card); border-radius:99px; width:30px; height:30px; cursor:pointer; font-size:16px; line-height:1; color:var(--soft)}
@@ -171,12 +170,7 @@
   #tree{padding-top:0}
   #tree:not(.tl-on){padding:0}
   #tree > .wrap:first-child{display:none}
-  .vfab{position:fixed; right:20px; bottom:20px; z-index:40; width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); box-shadow:0 6px 18px rgba(35,31,26,.18); cursor:pointer; display:grid; place-items:center; padding:0; transition:transform .15s, opacity .2s}
-  .vfab:hover{transform:scale(1.06); border-color:#bba98d}
-  .vfab svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-  .vfab circle{fill:currentColor; stroke:none}
-  .vfab .i-tree{display:none}
-  .vfab.tl .i-tree{display:block} .vfab.tl .i-tl{display:none}
+  .vfab{position:fixed; right:20px; bottom:20px; z-index:40; box-shadow:0 6px 18px rgba(35,31,26,.16); transition:opacity .2s}
   html.drawer-open .vfab{opacity:0; pointer-events:none}
   .vtoggle{display:inline-flex; background:#efe7da; border:1px solid var(--line); border-radius:99px; padding:3px; gap:2px}
   .vtoggle button, .seg button{appearance:none; border:0; background:none; font:inherit; font-size:13.5px; padding:7px 16px; border-radius:99px; cursor:pointer; color:var(--soft)}
@@ -249,8 +243,7 @@
     table.stack td[data-label]::before{content:attr(data-label); display:block; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); font-weight:600; margin-bottom:1px}
     /* tree */
     .flow-intro{align-items:center}
-    .fhint{display:none}
-    .vfab{right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); width:48px; height:48px}
+    .vfab{right:14px; bottom:calc(14px + env(safe-area-inset-bottom))}
     .ftools{top:10px; bottom:auto; left:10px; right:10px}
     .ftools button{padding:9px 12px; font-size:14px}
     .ftools input{font-size:16px; flex:1 1 140px; width:auto; min-width:0}
@@ -336,11 +329,10 @@
       <button data-f="in" title="Zoom in">+</button><button data-f="out" title="Zoom out">−</button><button data-f="fit">Fit all</button>
       <input id="flowFind" list="flowNames" placeholder="Search a name…" aria-label="Search a name"><datalist id="flowNames"></datalist>
     </div>
-    <div class="fhint">Big cards: your direct line · small cards: their brothers and sisters</div>
     <aside class="fdrawer" id="flowDrawer" aria-label="Person details"></aside>
   </div>
   <div class="tlview" id="tlView" hidden></div>
-  <button class="vfab" id="vfab" type="button" aria-label="Switch to the timeline" title="Switch to the timeline"><svg class="i-tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-dasharray="0 4 12"/><circle cx="6" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="18" r="2"/></svg><svg class="i-tree" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2.5" y="16" width="6" height="5" rx="1.2"/><rect x="15.5" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M5.5 16v-4h13v4"/></svg></button>
+  <div class="vtoggle vfab" id="vfab" role="group" aria-label="View"><button type="button" data-v="tree" aria-pressed="true">Tree</button><button type="button" data-v="timeline" aria-pressed="false">Timeline</button></div>
 <!--FLOW:END-->
 </section>
 
@@ -2205,7 +2197,7 @@ const EVENTS = [
   function setMode(m) {
     if (!tlView || m === mode) return;
     mode = m;
-    if (vfab) { const lab = m === 'tree' ? 'Switch to the timeline' : 'Switch to the tree'; vfab.classList.toggle('tl', m === 'timeline'); vfab.setAttribute('aria-label', lab); vfab.title = lab; }
+    if (vfab) vfab.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m));
     shell.hidden = m !== 'tree'; tlView.hidden = m !== 'timeline';
     document.getElementById('tree').classList.toggle('tl-on', m === 'timeline');
     if (m === 'timeline') { tlBuild(); document.body.appendChild(drawer); drawer.classList.add('fixed'); }
@@ -2213,7 +2205,7 @@ const EVENTS = [
     if (drawer.classList.contains('open') && selected) open(selected);
     try { history.replaceState(null, '', m === 'timeline' ? '#timeline' : location.pathname + location.search); } catch (e) {}
   }
-  if (vfab) vfab.addEventListener('click', () => { setMode(mode === 'tree' ? 'timeline' : 'tree'); window.scrollTo({ top: 0 }); });
+  if (vfab) vfab.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === mode) return; setMode(b.dataset.v); window.scrollTo({ top: 0 }); });
 
   function show() {
     if (!built) { build(); built = true; apply(); }
