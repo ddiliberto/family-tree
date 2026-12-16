@@ -180,9 +180,10 @@
   .fcard.sib .fdates{font-size:10.5px}
   .fcard.sib.hasimg{padding-right:26px}
   .fcard.sib .fimg{position:absolute; right:7px; top:6px; font-size:10px; color:#9da2aa}
-  .ftools{position:absolute; left:12px; bottom:12px; z-index:6; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
-  .ftools button{appearance:none; font:inherit; font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; color:var(--ink); box-shadow:0 1px 3px rgba(20,24,31,.08)}
-  .ftools button:hover{border-color:#aab0b8}
+  /* zoom + and −: bare glyphs in the lower left, level with the view switch */
+  .ftools{position:absolute; left:16px; bottom:22px; z-index:6; display:flex; gap:2px; align-items:center}
+  .ftools button{appearance:none; font:inherit; font-size:22px; font-weight:400; line-height:1; width:38px; height:38px; padding:0; background:transparent; border:0; border-radius:99px; cursor:pointer; color:var(--ink); box-shadow:none; display:grid; place-items:center}
+  .ftools button:hover{background:rgba(20,24,31,.06)}
   .ftools input{font:inherit; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); width:210px}
   .fdrawer{position:absolute; top:0; right:0; bottom:0; width:min(420px,92vw); background:var(--card); border-left:1px solid var(--line); box-shadow:-10px 0 30px rgba(20,24,31,.12); z-index:8; transform:translateX(105%); transition:transform .22s ease; overflow-y:auto; padding:18px 20px 30px; user-select:text; -webkit-user-select:text}
   .fdrawer.open{transform:none}
@@ -311,8 +312,8 @@
     .vfab{right:auto; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom))}
     .vfab button{padding:7px 11px; font-size:13px}
     .ghint{display:none}
-    .ftools{top:calc(var(--navh,51px) + 6px); bottom:auto; left:10px; right:10px}
-    .ftools button{padding:9px 12px; font-size:14px}
+    .ftools{top:auto; bottom:calc(16px + env(safe-area-inset-bottom)); left:6px; right:auto; gap:0}
+    .ftools button{width:34px; height:36px; padding:0; font-size:22px}
     .ftools input{font-size:16px; flex:1 1 140px; width:auto; min-width:0}
     /* drawer becomes a bottom sheet */
     .fdrawer, .fdrawer.fixed{top:auto; left:0; right:0; bottom:0; width:auto; height:88vh; height:88svh; position:fixed; z-index:60; border-left:0; border-top:1px solid var(--line); border-radius:16px 16px 0 0; box-shadow:0 -10px 30px rgba(20,24,31,.18); transform:translateY(105%); padding:22px 16px 34px; overscroll-behavior:contain}
@@ -398,7 +399,7 @@
     <div id="flowStage"></div>
     <div class="fglabels"></div>
     <div class="ftools">
-      <button data-f="in" title="Zoom in">+</button><button data-f="out" title="Zoom out">−</button><button data-f="fit">Fit all</button>
+      <button data-f="in" title="Zoom in">+</button><button data-f="out" title="Zoom out">−</button>
     </div>
     <aside class="fdrawer" id="flowDrawer" aria-label="Person details"></aside>
   </div>
@@ -2278,7 +2279,7 @@ const EVENTS = [
   /* ── toolbar ── */
   shell.querySelector('[data-f="in"]').onclick = () => shellSel.interrupt().transition().duration(280).call(zoom.scaleBy, 1.3);
   shell.querySelector('[data-f="out"]').onclick = () => shellSel.interrupt().transition().duration(280).call(zoom.scaleBy, 1 / 1.3);
-  shell.querySelector('[data-f="fit"]').onclick = fit;
+  const fitBtn = shell.querySelector('[data-f="fit"]'); if (fitBtn) fitBtn.onclick = fit;
   /* name search lives in the nav: works from any tab, closes the phone menu */
   const q = document.getElementById('flowFind');
   if (q) {
