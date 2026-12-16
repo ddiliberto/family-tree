@@ -1728,7 +1728,7 @@ const EVENTS = [
     if (direct(id) || sibLevel[id] === undefined || !kids[id]) return;
     const ks = kids[id].filter(k => !direct(k));
     if (!ks.length) return;
-    const g = makeGroup(null, ks); g.level = sibLevel[id] - 1; g.parent = id; g.label = `Children of ${first(id)}`;
+    const g = makeGroup(null, ks); g.level = sibLevel[id] - 1; g.parent = id; const co = [...new Set(ks.map(k => P[k].f === id ? P[k].m : P[k].f).filter(x => x && has(x)))]; g.label = `Children of ${first(id)}` + (co.length === 1 ? ` & ${first(co[0])}` : '');
     ks.forEach(k => { rel[k] = g.level === 0 ? 'First cousin' : 'Cousin'; });
     extra.push(g);
   });
