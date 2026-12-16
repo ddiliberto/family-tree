@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0f1f3">
 <title>The Diliberto–Gewirtzman Family</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -33,6 +34,7 @@
   .burger{display:none; appearance:none; border:1px solid var(--line); background:var(--card); border-radius:10px; width:42px; height:38px; padding:0; cursor:pointer; margin-left:auto; flex:0 0 auto; position:relative}
   .burger span{position:absolute; left:11px; right:11px; height:2px; border-radius:2px; background:var(--ink); transition:transform .18s, opacity .18s}
   .burger span:nth-child(1){top:12px} .burger span:nth-child(2){top:18px} .burger span:nth-child(3){top:24px}
+  nav.menu-open{z-index:70}  /* open phone menu sits above the tree tools, view switch and sheets */
   nav.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
   nav.menu-open .burger span:nth-child(2){opacity:0}
   nav.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
@@ -109,12 +111,12 @@
   .fgroup .glbl{position:absolute; left:12px; top:3px; right:12px; font-size:10.5px; color:#92979f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.02em}
   #flowSvg{position:absolute; left:0; top:0; overflow:visible; pointer-events:none}
   #flowSvg path{fill:none; stroke:#9ba1aa; stroke-width:2}
-  #flowSvg path.couple{stroke:#9c4a2f; stroke-width:2.2}
+  #flowSvg path.couple{stroke:#9ba1aa; stroke-width:2.2}
   #flowSvg path.cousin{stroke-dasharray:5 4}
-  #flowSvg circle{fill:#9c4a2f}
+  #flowSvg circle{fill:#9ba1aa}
   #flowSvg path,#flowSvg circle{transition:opacity .25s, stroke .25s, stroke-width .25s}
   .flow-shell.lined #flowSvg path:not(.hl),.flow-shell.lined #flowSvg circle:not(.hl){opacity:.35}
-  #flowSvg path.hl{stroke:#9c4a2f; stroke-width:3.4}
+  #flowSvg path.hl{stroke:#5f646c; stroke-width:3.4}
   .flow-shell.lined .fcard:not(.online){opacity:.5}
   .fcard.online:not(.sel){border-color:transparent}
   .fcard{position:absolute; background:var(--card); border:1px solid transparent; border-radius:12px; box-shadow:0 1px 2px rgba(20,24,31,.06),0 4px 14px rgba(20,24,31,.05); cursor:pointer; overflow:hidden; transition:box-shadow .15s, border-color .15s, opacity .25s}
@@ -189,8 +191,9 @@
   .gnode.t text{paint-order:stroke; stroke:#f0f1f3; stroke-width:4px; stroke-linejoin:round}
   .gnode.t.dl text{font-weight:600}
   .gnode.t.me text{fill:var(--rust); font-weight:700}
-  .g-tangled path.glink{fill:none; stroke-width:1.6; opacity:.75}
-  .g-tangled path.glink.dl{stroke-width:2.6; opacity:.95}
+  .g-tangled path.glink{fill:none; stroke:#9ba1aa; stroke-width:1.6; opacity:.75}
+  .g-tangled path.glink.dl{stroke:#80858d; stroke-width:2.6; opacity:.95}
+  .gview.lined .g-tangled path.glink.on, .gview.lined path.glink.on{stroke:#5f646c}
   .gview .glink, .gview .gnode{transition:opacity .25s}
   .gview.lined .glink:not(.on){opacity:.12}
   .gview.lined .gnode:not(.on){opacity:.3}
