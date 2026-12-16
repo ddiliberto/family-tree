@@ -49,7 +49,7 @@
   }
   button.tab{appearance:none; border:0; background:none; cursor:pointer; font:inherit; font-size:14px; color:var(--soft); padding:14px 14px 12px; border-bottom:2px solid transparent; white-space:nowrap}
   /* the nav floats as a rounded island on every screen */
-  nav{background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; padding:calc(10px + env(safe-area-inset-top)) 16px 8px; pointer-events:none}
+  nav{z-index:50; background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; padding:calc(10px + env(safe-area-inset-top)) 16px 8px; pointer-events:none}
   .navin{position:relative; pointer-events:auto; max-width:1240px; padding:6px 8px 6px 20px; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); border-radius:18px; box-shadow:0 6px 22px rgba(20,24,31,.10), 0 1px 3px rgba(20,24,31,.06)}
   .burger{border:0; background:transparent}
   /* name search: a magnifier on desktop that widens when clicked; a full-width box in the phone menu */
@@ -68,7 +68,7 @@
   }
   @media (min-width:1141px) and (max-width:1280px){ button.tab{padding:8px 8px; font-size:13.5px} .navin{gap:12px} }
   @media (max-width:1140px){
-    .navin{padding:5px 6px 5px 18px}
+    .navin{padding:5px 6px 5px 18px; border-radius:999px}
     .burger{width:40px; height:36px}
     .burger span:nth-child(1){top:11px} .burger span:nth-child(2){top:17px} .burger span:nth-child(3){top:23px}
     .tabs{top:calc(100% + 8px); padding:6px; border:0; border-radius:16px; background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 12px 30px rgba(20,24,31,.16)}
@@ -81,6 +81,13 @@
     nav{padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
     .navin{padding:5px 6px 5px 16px}
     h1.brand{font-size:14px; font-weight:600}
+    /* phone: a narrower centered pill, title in the middle, centered menu links */
+    .navin{max-width:330px; min-height:46px; box-sizing:border-box; margin:0 auto; justify-content:center; padding:5px 46px}
+    h1.brand{flex:0 1 auto; text-align:center}
+    .burger{position:absolute; right:4px; top:50%; transform:translateY(-50%); margin:0}
+    .tabs{border-radius:20px}
+    .tabs button.tab{text-align:center; border-left:0; border-radius:12px}
+    .nav-find input, .nav-find input:focus, .nav-find input:not(:placeholder-shown){border-radius:12px}
   }
   section.panel{padding:28px 24px 60px; display:none}
   section.panel[data-active]{display:block}
@@ -236,6 +243,9 @@
   .fdrawer .dact{appearance:none; font:inherit; font-size:13px; border:1px solid var(--rust); color:var(--rust); background:#fbf3ee; border-radius:99px; padding:6px 12px; cursor:pointer}
   .fdrawer .dact:hover{background:var(--rust); color:#fff}
   .fdrawer.fixed{position:fixed; z-index:60; top:0; bottom:0; overscroll-behavior:contain}
+  /* the canvas fills the whole screen and runs up under the floating nav island */
+  #tree .flow-shell, #tree .gview{margin-top:calc(-1 * var(--navh,51px)); height:100vh; height:100svh}
+  .fdrawer, .fdrawer.fixed{top:var(--navh,51px)}
   /* timeline */
   .tlview{padding:4px 0 10px}
   .tl-controls{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px}
@@ -301,7 +311,7 @@
     .vfab{right:auto; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom))}
     .vfab button{padding:7px 11px; font-size:13px}
     .ghint{display:none}
-    .ftools{top:10px; bottom:auto; left:10px; right:10px}
+    .ftools{top:calc(var(--navh,51px) + 6px); bottom:auto; left:10px; right:10px}
     .ftools button{padding:9px 12px; font-size:14px}
     .ftools input{font-size:16px; flex:1 1 140px; width:auto; min-width:0}
     /* drawer becomes a bottom sheet */
@@ -2132,16 +2142,18 @@ const EVENTS = [
   const viewW = () => shell.clientWidth - (drawer.classList.contains('open') ? drawer.offsetWidth : 0);
   const at = (x, y, k) => d3.zoomIdentity.translate(x, y).scale(k);
   function flyTo(t, ms) { shellSel.interrupt().transition().duration(ms || 900).ease(d3.easeCubicInOut).call(zoom.transform, t); }
+  /* the canvas runs up under the floating nav; keep fitted content clear of it */
+  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 0;
   function fit() {
-    const vw = shell.clientWidth, vh = shell.clientHeight, k = Math.min(1.8, Math.max(0.12, Math.min(vw / stageW, vh / stageH) * 0.97));
-    flyTo(at((vw - stageW * k) / 2, (vh - stageH * k) / 2, k));
+    const nh = navH(), vw = shell.clientWidth, vh = shell.clientHeight - nh, k = Math.min(1.8, Math.max(0.12, Math.min(vw / stageW, vh / stageH) * 0.97));
+    flyTo(at((vw - stageW * k) / 2, nh + (vh - stageH * k) / 2, k));
   }
   function centerOn(id, k) {
     const c = cards[id]; if (!c) return;
     const open = drawer.classList.contains('open'), ph = sheet();
     k = k || Math.max(T.k, ph ? 0.6 : 0.85);
-    const vw = ph ? shell.clientWidth : viewW(), vh = shell.clientHeight - (ph && open ? drawer.offsetHeight : 0);
-    flyTo(at(vw / 2 - (c.x + c.w / 2) * k, Math.max(60, vh) / 2 - (c.y + c.h / 2) * k, k));
+    const nh = navH(), vw = ph ? shell.clientWidth : viewW(), vh = shell.clientHeight - nh - (ph && open ? drawer.offsetHeight : 0);
+    flyTo(at(vw / 2 - (c.x + c.w / 2) * k, nh + Math.max(60, vh) / 2 - (c.y + c.h / 2) * k, k));
   }
   function startView() {
     const c = cards[ROOT], vw = shell.clientWidth, vh = shell.clientHeight, k = vw < 700 ? 0.5 : 0.72;
@@ -2472,16 +2484,16 @@ const EVENTS = [
   }
   function gFit(ms) {
     const b = G[gMode] && G[gMode].box(); if (!b) return;
-    const vw = gView.clientWidth, vh = gView.clientHeight, pad = 40;
+    const nh = navH(), vw = gView.clientWidth, vh = gView.clientHeight - nh, pad = 40;
     const k = Math.min(1.4, Math.max(0.08, Math.min((vw - pad * 2) / b.w, (vh - pad * 2 - 50) / b.h)));
-    gSvg.interrupt().transition().duration(ms === 0 ? 0 : (ms || 700)).call(gZoom.transform, d3.zoomIdentity.translate((vw - b.w * k) / 2 - b.x * k, (vh - b.h * k) / 2 - b.y * k + 20).scale(k));
+    gSvg.interrupt().transition().duration(ms === 0 ? 0 : (ms || 700)).call(gZoom.transform, d3.zoomIdentity.translate((vw - b.w * k) / 2 - b.x * k, nh + (vh - b.h * k) / 2 - b.y * k + 20).scale(k));
   }
   function gFocus(id, kMin) {
     const v = G[gMode]; if (!v) return; const n = v.pos(id); if (!n) return;
     const ph = sheet(), open = drawer.classList.contains('open');
-    const vw = gView.clientWidth - (!ph && open ? drawer.offsetWidth : 0), vh = gView.clientHeight - (ph && open ? drawer.offsetHeight : 0);
+    const nh = navH(), vw = gView.clientWidth - (!ph && open ? drawer.offsetWidth : 0), vh = gView.clientHeight - nh - (ph && open ? drawer.offsetHeight : 0);
     const k = kMin || Math.max(gT.k, 0.9);
-    gSvg.interrupt().transition().duration(700).call(gZoom.transform, d3.zoomIdentity.translate(vw / 2 - n.x * k, Math.max(80, vh) / 2 - n.y * k).scale(k));
+    gSvg.interrupt().transition().duration(700).call(gZoom.transform, d3.zoomIdentity.translate(vw / 2 - n.x * k, nh + Math.max(80, vh) / 2 - n.y * k).scale(k));
   }
   function gLight(id) {
     if (!gSvg) return;
