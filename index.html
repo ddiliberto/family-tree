@@ -48,18 +48,40 @@
     .tabs button.tab[aria-selected="true"]{border-left-color:var(--rust); background:#e4e6ea}
   }
   button.tab{appearance:none; border:0; background:none; cursor:pointer; font:inherit; font-size:14px; color:var(--soft); padding:14px 14px 12px; border-bottom:2px solid transparent; white-space:nowrap}
-  /* phone: the nav floats as a rounded island */
-  @media (max-width:640px){
-    nav{background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; padding:calc(8px + env(safe-area-inset-top)) 10px 6px; pointer-events:none}
-    .navin{position:relative; pointer-events:auto; padding:5px 6px 5px 16px; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); border-radius:18px; box-shadow:0 6px 22px rgba(20,24,31,.12), 0 1px 3px rgba(20,24,31,.06)}
-    h1.brand{font-size:14px; font-weight:600}
-    .burger{border:0; background:transparent; width:40px; height:36px}
-    .burger span{left:11px; right:11px}
+  /* the nav floats as a rounded island on every screen */
+  nav{background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; padding:calc(10px + env(safe-area-inset-top)) 16px 8px; pointer-events:none}
+  .navin{position:relative; pointer-events:auto; max-width:1240px; padding:6px 8px 6px 20px; background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); border-radius:18px; box-shadow:0 6px 22px rgba(20,24,31,.10), 0 1px 3px rgba(20,24,31,.06)}
+  .burger{border:0; background:transparent}
+  /* name search: a magnifier on desktop that widens when clicked; a full-width box in the phone menu */
+  .nav-find{order:99; position:relative; flex:0 0 38px; width:38px; height:36px; margin-left:8px}
+  .nav-find input{-webkit-appearance:none; appearance:none; position:absolute; right:0; top:0; z-index:2; height:36px; width:38px; box-sizing:border-box; font:inherit; font-size:13.5px; color:var(--ink); border:0; outline:none; border-radius:10px; padding:0 0 0 36px; background:#eef0f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2361666e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center / 16px; cursor:pointer; transition:width .2s ease, box-shadow .2s}
+  .nav-find input::placeholder{color:transparent}
+  .nav-find input::-webkit-search-cancel-button, .nav-find input::-webkit-calendar-picker-indicator{display:none !important}
+  .nav-find input:focus, .nav-find input:not(:placeholder-shown){width:250px; padding-right:12px; cursor:text; background-color:#fff; box-shadow:0 0 0 2px rgba(156,74,47,.28), 0 6px 18px rgba(20,24,31,.12)}
+  .nav-find input:focus::placeholder{color:var(--soft)}
+  button.tab[aria-selected="true"]{color:var(--ink); font-weight:600}
+  @media (min-width:1141px){
+    .tabs{align-items:center; padding:2px}
+    button.tab{padding:8px 12px; border-bottom:0; border-radius:10px}
+    button.tab:hover{color:var(--ink); background:#f3f4f6}
+    button.tab[aria-selected="true"]{background:#eceef1}
+  }
+  @media (min-width:1141px) and (max-width:1280px){ button.tab{padding:8px 8px; font-size:13.5px} .navin{gap:12px} }
+  @media (max-width:1140px){
+    .navin{padding:5px 6px 5px 18px}
+    .burger{width:40px; height:36px}
     .burger span:nth-child(1){top:11px} .burger span:nth-child(2){top:17px} .burger span:nth-child(3){top:23px}
     .tabs{top:calc(100% + 8px); padding:6px; border:0; border-radius:16px; background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 12px 30px rgba(20,24,31,.16)}
+    .nav-find{order:-1; position:static; flex:none; width:auto; height:auto; margin:0 0 6px}
+    .nav-find input, .nav-find input:focus, .nav-find input:not(:placeholder-shown){position:static; width:100%; height:auto; font-size:16px; padding:12px 14px 12px 40px; border-radius:12px; background-position:13px center; cursor:text; box-shadow:none}
+    .nav-find input:focus{box-shadow:0 0 0 2px rgba(156,74,47,.28)}
+    .nav-find input::placeholder{color:var(--soft)}
   }
-  @media (min-width:1141px) and (max-width:1280px){ button.tab{padding:14px 9px 12px; font-size:13.5px} .navin{gap:12px} }
-  button.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--rust); font-weight:600}
+  @media (max-width:640px){
+    nav{padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
+    .navin{padding:5px 6px 5px 16px}
+    h1.brand{font-size:14px; font-weight:600}
+  }
   section.panel{padding:28px 24px 60px; display:none}
   section.panel[data-active]{display:block}
   h2{font-family:inherit; font-size:20px; font-weight:600; margin:34px 0 10px}
@@ -344,6 +366,7 @@
     <h1 class="brand">The Diliberto–Gewirtzman Family</h1>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tabsList"><span></span><span></span><span></span></button>
     <div class="tabs" id="tabsList" role="tablist">
+    <div class="nav-find" role="search"><input id="flowFind" type="search" list="flowNames" placeholder="Search a name…" aria-label="Search a name" autocomplete="off"><datalist id="flowNames"></datalist></div>
     <button class="tab" role="tab" aria-selected="true" data-p="tree">The tree</button>
     <button class="tab" role="tab" aria-selected="false" data-p="notes">Research notes</button>
     <button class="tab" role="tab" aria-selected="false" data-p="records">Record hunt</button>
@@ -366,7 +389,6 @@
     <div class="fglabels"></div>
     <div class="ftools">
       <button data-f="in" title="Zoom in">+</button><button data-f="out" title="Zoom out">−</button><button data-f="fit">Fit all</button>
-      <input id="flowFind" list="flowNames" placeholder="Search a name…" aria-label="Search a name"><datalist id="flowNames"></datalist>
     </div>
     <aside class="fdrawer" id="flowDrawer" aria-label="Person details"></aside>
   </div>
@@ -1153,6 +1175,7 @@
   const tabs = document.querySelectorAll('button.tab');
   const topnav = document.querySelector('nav.topbar'), burger = topnav.querySelector('.burger');
   const setMenu = on => { topnav.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); };
+  window.NAV_setMenu = setMenu;
   burger.addEventListener('click', e => { e.stopPropagation(); setMenu(!topnav.classList.contains('menu-open')); });
   document.addEventListener('click', e => { if (topnav.classList.contains('menu-open') && !topnav.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -2076,7 +2099,6 @@ const EVENTS = [
       .each(fillCard)
       .on('click', (e, c) => { if (!e.defaultPrevented) go(c.id); })
       .on('keydown', (e, c) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(c.id); } });
-    d3.select('#flowNames').selectAll('option').data(cardList.map(c => P[c.id].n).sort((a, b) => a.localeCompare(b))).join('option').attr('value', n => n);
   }
 
   /* ── zoom and pan (d3-zoom) ── */
@@ -2245,14 +2267,25 @@ const EVENTS = [
   shell.querySelector('[data-f="in"]').onclick = () => shellSel.interrupt().transition().duration(280).call(zoom.scaleBy, 1.3);
   shell.querySelector('[data-f="out"]').onclick = () => shellSel.interrupt().transition().duration(280).call(zoom.scaleBy, 1 / 1.3);
   shell.querySelector('[data-f="fit"]').onclick = fit;
+  /* name search lives in the nav: works from any tab, closes the phone menu */
   const q = document.getElementById('flowFind');
-  const find = () => {
-    const v = q.value.trim().toLowerCase(); if (!v) return;
-    const hit = Object.keys(cards).find(id => P[id].n.toLowerCase() === v) || Object.keys(cards).find(id => (P[id].n + ' ' + (P[id].alias || '')).toLowerCase().includes(v));
-    if (hit) go(hit);
-  };
-  q.addEventListener('change', find);
-  q.addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
+  if (q) {
+    const names = [...new Set(ids.map(id => P[id].n))].sort((a, b) => a.localeCompare(b));
+    d3.select('#flowNames').selectAll('option').data(names).join('option').attr('value', n => n);
+    const find = () => {
+      const v = q.value.trim().toLowerCase(); if (!v) return;
+      const hit = ids.find(id => P[id].n.toLowerCase() === v) || ids.find(id => (P[id].n + ' ' + (P[id].alias || '')).toLowerCase().includes(v));
+      if (!hit) return;
+      if (window.NAV_setMenu) window.NAV_setMenu(false);
+      q.blur(); q.value = '';
+      const treeTab = document.querySelector('button.tab[data-p="tree"]'), panel = document.getElementById('tree');
+      if (panel && !panel.hasAttribute('data-active') && treeTab) { treeTab.click(); setTimeout(() => { if (mode === 'tree') show(); go(hit); }, 60); }
+      else go(hit);
+    };
+    q.addEventListener('change', find);
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+    q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); if (v && names.some(n => n.toLowerCase() === v)) find(); });
+  }
 
   /* ── timeline ── */
   const tlView = document.getElementById('tlView');
